@@ -12,8 +12,8 @@ const isActive = (href: string): boolean =>
   <div class="site-header__inner container">
     <a class="site-header__brand" href="/" aria-label={`${site.name} — home`}>
       <Logo
-        widths={[160, 240, 360]}
-        sizes="(max-width: 900px) 140px, 164px"
+        widths={[240, 320, 400]}
+        sizes="(max-width: 480px) 144px, (max-width: 901px) 160px, 200px"
         loading="eager"
         fetchpriority="high"
       />
@@ -344,7 +344,7 @@ const isActive = (href: string): boolean =>
   }
 
   .site-header__brand :global(.brand-logo) {
-    width: clamp(8.5rem, 11vw, 10.25rem);
+    width: clamp(10rem, 13vw, 12.5rem);
     height: auto;
   }
 
@@ -821,7 +821,7 @@ const isActive = (href: string): boolean =>
 
   @media (max-width: 480px) {
     .site-header__brand :global(.brand-logo) {
-      width: 8.1rem;
+      width: 9rem;
     }
   }
 

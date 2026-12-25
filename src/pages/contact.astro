@@ -7,6 +7,7 @@ import { enquiryTopics } from "../config/enquiry";
 const configured = hasContactChannel();
 const whatsapp = site.contact.whatsapp.replace(/\D+/g, "");
 const email = site.contact.email.trim();
+const phone = site.contact.phone.trim();
 
 const title = "Book a Free Consultation | NewWorld Business Solutions";
 const description =
@@ -38,7 +39,7 @@ const schema = [
   <!-- Hero -->
   <section class="contact-hero section section--compact section--neutral" aria-labelledby="contact-title">
     <div class="container contact-hero__grid">
-      <div class="reveal">
+      <div>
         <p class="eyebrow">Free 30-minute discovery call</p>
         <h1 id="contact-title">Book a free consultation.</h1>
         <p class="lead">
@@ -47,33 +48,45 @@ const schema = [
           first step.
         </p>
       </div>
-      <aside class="contact-status reveal" style="--reveal-delay: 90ms" aria-label="Enquiry delivery status">
-        <span class="contact-status__tag">Enquiry handling</span>
+      <aside class="contact-status" aria-label="Direct contact channels">
+        <span class="contact-status__tag">Talk to us directly</span>
         <p class="contact-status__statement">
           {
             configured
-              ? "This form prepares your message and lets you send it through your own WhatsApp or email app."
-              : "Public contact channels are not configured yet. You can prepare and copy a message below, but this website cannot deliver it."
+              ? "Prefer to speak first? Reach NBS on any channel below, or use the form to prepare a message."
+              : "Direct channels are not published yet. Use the form below to prepare a message you can send yourself."
           }
         </p>
-        <ul class="contact-status__channels">
-          <li>
-            <span>WhatsApp</span>
-            <strong class={whatsapp ? "is-ready" : "is-pending"}>
-              {whatsapp ? "Configured" : "Not configured"}
-            </strong>
-          </li>
-          <li>
-            <span>Email</span>
-            <strong class={email ? "is-ready" : "is-pending"}>
-              {email ? "Configured" : "Not configured"}
-            </strong>
-          </li>
-          <li>
-            <span>Copy message</span>
-            <strong class="is-ready">Available</strong>
-          </li>
-        </ul>
+        {
+          configured && (
+            <ul class="contact-status__channels">
+              {whatsapp && (
+                <li>
+                  <span>WhatsApp</span>
+                  <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">
+                    {phone || `+${whatsapp}`}
+                  </a>
+                </li>
+              )}
+              {phone && (
+                <li>
+                  <span>Phone</span>
+                  <a href={`tel:${phone.replace(/\s+/g, "")}`}>{phone}</a>
+                </li>
+              )}
+              {email && (
+                <li>
+                  <span>Email</span>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </li>
+              )}
+              <li>
+                <span>Hours</span>
+                <strong>{site.contact.availability}</strong>
+              </li>
+            </ul>
+          )
+        }
       </aside>
     </div>
   </section>
@@ -98,10 +111,10 @@ const schema = [
         {
           site.demoMode && (
             <div class="notice notice--neutral" role="note">
-              <strong>Honest states</strong>
+              <strong>How sending works</strong>
               <p>
-                This page never claims an enquiry was delivered. A prepared message is only sent
-                when you choose to send it in your own WhatsApp or email app.
+                Nothing is sent automatically. Your message is sent only when you choose to send
+                it from your own WhatsApp, email or phone app.
               </p>
             </div>
           )
@@ -532,17 +545,22 @@ const schema = [
     color: var(--color-muted-light);
   }
 
-  .contact-status__channels strong {
-    font-size: 0.75rem;
-    font-weight: 650;
-  }
-
-  .is-ready {
+  .contact-status__channels strong,
+  .contact-status__channels a {
     color: var(--color-teal-bright);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
   }
 
-  .is-pending {
-    color: var(--color-coral-light);
+  .contact-status__channels a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact-status__channels a:hover,
+  .contact-status__channels a:focus-visible {
+    color: var(--color-white);
   }
 
   /* Main grid */
