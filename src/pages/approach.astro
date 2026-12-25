@@ -1,0 +1,450 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowIcon from "../components/ArrowIcon.astro";
+import ProcessRail from "../components/solutions/ProcessRail.astro";
+import SolutionsCTA from "../components/solutions/SolutionsCTA.astro";
+import { approachGuardrails, engagementShapes, methodSteps } from "../data/method";
+import { site } from "../config/site";
+
+const title = "Our Approach | NewWorld Business Solutions";
+const description =
+  "How NBS scopes and delivers work: understand the business, design the response, build the system and enable the people who run it, with human oversight and honest boundaries.";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const approachUrl = new URL("/approach", origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Our Approach",
+    url: approachUrl,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Approach", item: approachUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="approach-hero section" aria-labelledby="approach-title">
+    <div class="container approach-hero__grid">
+      <div class="approach-hero__copy reveal">
+        <p class="eyebrow">How NBS works</p>
+        <h1 id="approach-title">We begin with the problem, not a predetermined product.</h1>
+        <p class="lead">
+          Understand, design, build and enable. Every engagement follows that logic, whether it is
+          a focused assessment or a connected programme across several divisions.
+        </p>
+        <div class="approach-hero__actions">
+          <a class="button button--primary" href="/solutions">
+            Explore the divisions
+            <ArrowIcon />
+          </a>
+          <a class="text-link" href="/#method">
+            Method at a glance
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+      <div class="approach-hero__visual reveal" style="--reveal-delay: 100ms">
+        <ProcessRail
+          steps={methodSteps.map((step) => step.verb)}
+          number="A.1"
+          input="A real business constraint"
+          output="A working system people can run"
+          accent="teal"
+          caption="The four-step NBS logic. The depth of each step is agreed with you before work begins."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Method detail -->
+  <section class="method-detail section section--neutral" aria-labelledby="method-detail-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">The NBS method</p>
+          <h2 id="method-detail-title">Four steps, applied with discipline.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            The sequence is consistent. The activities and deliverables are scoped to your
+            objectives, constraints and the systems already in place.
+          </p>
+        </div>
+      </div>
+
+      <ol class="detail-list">
+        {
+          methodSteps.map((step, index) => (
+            <li class={`detail-row detail-row--${step.tone} reveal`} style={`--reveal-delay: ${index * 65}ms`}>
+              <span class="detail-row__number" aria-hidden="true">{step.number}</span>
+              <div class="detail-row__body">
+                <p class="detail-row__verb">{step.verb}</p>
+                <h3>{step.title}</h3>
+                <p class="detail-row__desc">{step.description}</p>
+              </div>
+              <div class="detail-row__output">
+                <span>Leaves you with</span>
+                <p>{step.output}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Engagement shapes -->
+  <section class="shapes section" aria-labelledby="shapes-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">Engagement shapes</p>
+          <h2 id="shapes-title">Scoped to the problem, not a fixed package.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            These are ways an engagement can be structured, not products with set prices or
+            guaranteed outcomes. We agree scope, responsibilities and checkpoints before starting.
+          </p>
+        </div>
+      </div>
+
+      <ol class="shape-grid">
+        {
+          engagementShapes.map((shape, index) => (
+            <li class="shape-card reveal" style={`--reveal-delay: ${index * 70}ms`}>
+              <span class="shape-card__number" aria-hidden="true">{shape.number}</span>
+              <h3>{shape.title}</h3>
+              <p>{shape.description}</p>
+              <div class="shape-card__foot">
+                <div>
+                  <span class="shape-card__label">Best fit</span>
+                  <p>{shape.fits}</p>
+                </div>
+                <div>
+                  <span class="shape-card__label">Divisions typically involved</span>
+                  <p>{shape.divisions.join(" · ")}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Guardrails -->
+  <section class="guardrails section section--dark on-dark" aria-labelledby="guardrails-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">Working boundaries</p>
+          <h2 id="guardrails-title">What we deliberately do not do.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            Clear boundaries keep the work useful and honest. They are part of the method, not
+            exceptions to it.
+          </p>
+        </div>
+      </div>
+
+      <ol class="guardrail-grid">
+        {
+          approachGuardrails.map((guardrail, index) => (
+            <li class="guardrail reveal" style={`--reveal-delay: ${index * 65}ms`}>
+              <span class="guardrail__number" aria-hidden="true">{guardrail.number}</span>
+              <h3>{guardrail.title}</h3>
+              <p>{guardrail.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <SolutionsCTA
+    eyebrow="Free 30-minute discovery call"
+    title="Start with a clear view of the problem."
+    copy="Tell us what is happening in the business and request a free 30-minute discovery call. We will discuss a sensible scope and the disciplines that belong in the response."
+    label="Book a free consultation"
+    note="No fixed package or public price list. Scope is agreed before work begins."
+    secondary={{ label: "About NBS", href: "/about" }}
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .approach-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .approach-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    width: 46%;
+    background-image: var(--pattern-grid-light);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .approach-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .approach-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .approach-hero h1 {
+    max-width: 16ch;
+    font-size: clamp(2.75rem, 1.65rem + 4vw, 5.2rem);
+  }
+
+  .approach-hero .lead {
+    max-width: 38rem;
+    color: var(--color-muted);
+  }
+
+  .approach-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Method detail */
+  .detail-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .detail-row {
+    --detail-ink: var(--color-teal-ink);
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1.4fr) minmax(12rem, 0.6fr);
+    gap: 1rem clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.4vw, 2.6rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .detail-row--blue {
+    --detail-ink: var(--color-blue-ink);
+  }
+
+  .detail-row--coral {
+    --detail-ink: var(--color-coral-ink);
+  }
+
+  .detail-row--slate {
+    --detail-ink: var(--color-navy);
+  }
+
+  .detail-row__number {
+    color: var(--detail-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .detail-row__verb {
+    color: var(--detail-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .detail-row h3 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  }
+
+  .detail-row__desc {
+    max-width: 42rem;
+    margin-top: 0.7rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  .detail-row__output {
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-coral);
+  }
+
+  .detail-row__output span {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .detail-row__output p {
+    margin-top: 0.4rem;
+    color: var(--color-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* Engagement shapes */
+  .shape-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .shape-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-blue);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .shape-card:nth-child(2) {
+    border-top-color: var(--color-teal);
+  }
+
+  .shape-card:nth-child(3) {
+    border-top-color: var(--color-coral);
+  }
+
+  .shape-card__number {
+    color: var(--color-coral-ink);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .shape-card h3 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+  }
+
+  .shape-card > p {
+    margin-top: 0.7rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.66;
+  }
+
+  .shape-card__foot {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+  }
+
+  .shape-card__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .shape-card__foot p {
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* Guardrails */
+  .guardrail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .guardrail {
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .guardrail__number {
+    color: var(--color-teal);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .guardrail h3 {
+    margin-top: 0.7rem;
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  }
+
+  .guardrail p {
+    max-width: 36rem;
+    margin-top: 0.6rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.9125rem;
+    line-height: 1.68;
+  }
+
+  @media (max-width: 1024px) {
+    .approach-hero__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .shape-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .detail-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 0.75rem 1rem;
+    }
+
+    .detail-row__number {
+      font-size: 1.75rem;
+    }
+
+    .detail-row__output {
+      grid-column: 2;
+      padding-top: 0.5rem;
+    }
+
+    .guardrail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

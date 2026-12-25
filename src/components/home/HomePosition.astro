@@ -1,0 +1,298 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import { getDivision } from "../../data/divisions";
+import type { DivisionId } from "../../data/services";
+
+type Connection = {
+  challenge: string;
+  response: string;
+  divisions: DivisionId[];
+};
+
+const connections: Connection[] = [
+  {
+    challenge: "Customers are hard to win consistently.",
+    response:
+      "A defined target market, qualification standard, pipeline and follow-up routine, supported by CRM and AI-assisted research.",
+    divisions: ["sales-growth", "ai-digital"],
+  },
+  {
+    challenge: "Operations depend on manual work.",
+    response:
+      "Process mapping, workflow automation, document intelligence and system integrations that remove repetitive handling.",
+    divisions: ["business-advisory", "ai-digital"],
+  },
+  {
+    challenge: "Technology spend lacks direction.",
+    response:
+      "A business-led assessment of priorities, readiness and sequencing before committing to tools or platforms.",
+    divisions: ["business-advisory"],
+  },
+  {
+    challenge: "Teams cannot keep pace with change.",
+    response:
+      "Role-relevant sales and AI training that turns new systems and technology into everyday capability.",
+    divisions: ["learning"],
+  },
+];
+
+const rows = connections.map((connection) => ({
+  ...connection,
+  tags: connection.divisions.map((division) => getDivision(division)),
+}));
+---
+
+<section class="position section" id="position" aria-labelledby="position-title">
+  <div class="container">
+    <div class="position__head">
+      <div class="position__title reveal">
+        <p class="eyebrow">The NBS position</p>
+        <h2 id="position-title">
+          Business challenges are connected.
+          <span>Their solutions should be too.</span>
+        </h2>
+      </div>
+
+      <div class="position__intro reveal" style="--reveal-delay: 90ms">
+        <p class="lead">
+          A stalled pipeline, a manual back office, disconnected customer data and a team unsure of
+          new tools are rarely separate problems.
+        </p>
+        <p>
+          They usually share the same roots: unclear priorities, fragmented processes and technology
+          that is not connected to how the business actually works. NBS brings the disciplines
+          required to address those roots together.
+        </p>
+        <a class="text-link" href="/approach">
+          See how we work
+          <ArrowIcon />
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="connections reveal"
+      role="group"
+      aria-label="Connected business challenges and NBS responses"
+    >
+      <div class="connections__head" aria-hidden="true">
+        <span>What the business feels</span>
+        <span>The connected response</span>
+        <span>Where it sits</span>
+      </div>
+
+      <ul>
+        {
+          rows.map((row, index) => (
+            <li class="connections__row">
+              <div class="connections__challenge">
+                <span class="connections__num">{String(index + 1).padStart(2, "0")}</span>
+                <p>{row.challenge}</p>
+              </div>
+              <p class="connections__response">{row.response}</p>
+              <div class="connections__tags">
+                {row.tags.map((tag) => (
+                  <a class={`division-chip division-chip--${tag.accent}`} href={tag.slug}>
+                    <span aria-hidden="true"></span>
+                    {tag.shortName}
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .position {
+    background: var(--color-white);
+  }
+
+  .position__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+    gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: start;
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .position__title {
+    display: grid;
+    gap: 1.35rem;
+    justify-items: start;
+  }
+
+  .position__title h2 {
+    max-width: 15ch;
+  }
+
+  .position__title h2 span {
+    display: block;
+    color: var(--color-teal-ink);
+  }
+
+  .position__intro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    padding-top: clamp(0.25rem, 1.3vw, 1.25rem);
+  }
+
+  .position__intro p:not(.lead) {
+    color: var(--color-muted);
+    font-size: 0.9875rem;
+    line-height: 1.72;
+  }
+
+  .connections__head,
+  .connections__row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.38fr) minmax(11.5rem, 0.7fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+    padding-inline: 1rem;
+    margin-inline: -1rem;
+  }
+
+  .connections__head {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-navy);
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .connections__row {
+    padding-block: clamp(1.35rem, 2.3vw, 1.85rem);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .connections__row:hover {
+    background: var(--color-neutral);
+  }
+
+  .connections__challenge {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+
+  .connections__num {
+    padding-top: 0.18rem;
+    color: var(--color-teal-ink);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+
+  .connections__challenge p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 0.96rem + 0.3vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--color-navy);
+  }
+
+  .connections__response {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  .connections__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .division-chip {
+    --chip-color: var(--color-teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .division-chip span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--chip-color);
+  }
+
+  .division-chip--blue {
+    --chip-color: var(--color-blue);
+  }
+
+  .division-chip--coral {
+    --chip-color: var(--color-coral);
+  }
+
+  .division-chip--slate {
+    --chip-color: var(--color-muted);
+  }
+
+  .division-chip:hover {
+    border-color: var(--color-navy);
+    color: var(--color-blue-ink);
+  }
+
+  @media (max-width: 960px) {
+    .position__head {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .position__intro {
+      max-width: 40rem;
+      padding-top: 0;
+    }
+
+    .connections__head {
+      display: none;
+    }
+
+    .connections__row {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding-block: 1.4rem;
+    }
+
+    .connections__tags {
+      padding-left: 2.5rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .connections__row {
+      margin-inline: -0.5rem;
+      padding-inline: 0.5rem;
+    }
+
+    .connections__tags {
+      padding-left: 0;
+    }
+  }
+</style>

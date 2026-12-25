@@ -1,0 +1,821 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import ProcessRail from "../../components/solutions/ProcessRail.astro";
+import SolutionsCTA from "../../components/solutions/SolutionsCTA.astro";
+import { divisions } from "../../data/divisions";
+import { getDivisionDetail } from "../../data/solutions";
+import { getDivisionServices } from "../../data/services";
+import { site } from "../../config/site";
+
+export function getStaticPaths() {
+  return divisions.map((division) => ({
+    params: { division: division.id },
+    props: { division },
+  }));
+}
+
+const { division } = Astro.props;
+const detail = getDivisionDetail(division.id);
+const services = getDivisionServices(division.id);
+const allArticles = await getCollection("insights", (entry) => !entry.data.draft);
+const relatedArticle = allArticles.find((entry) => entry.id === detail.relatedInsightSlug);
+const nextDivision = divisions[(divisions.findIndex((item) => item.id === division.id) + 1) % divisions.length];
+
+const title = `${division.name} | Solutions | NewWorld Business Solutions`;
+const description = (() => {
+  const combined = `${division.summary} ${detail.lead}`;
+  return combined.length <= 200 ? combined : division.summary;
+})();
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const divisionUrl = new URL(division.slug, origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: division.name,
+    serviceType: division.name,
+    description: division.summary,
+    url: divisionUrl,
+    provider: {
+      "@type": "Organization",
+      name: site.name,
+      url: origin.href,
+    },
+    areaServed: [
+      { "@type": "Country", name: "Ghana" },
+      { "@type": "Place", name: "Africa" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: `${division.name} capabilities`,
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: service.name, description: service.description },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Solutions", item: new URL("/solutions", origin).href },
+      { "@type": "ListItem", position: 3, name: division.name, item: divisionUrl },
+    ],
+  },
+];
+
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Division hero -->
+  <section class={`division-hero division-hero--${division.accent} section`} aria-labelledby="division-title">
+    <div class="container division-hero__grid">
+      <div class="division-hero__copy reveal">
+        <p class="eyebrow">Division {division.number} / Solutions</p>
+        <h1 id="division-title">{division.name}</h1>
+        <p class="division-hero__tagline">{division.tagline}</p>
+        <p class="lead">{division.summary}</p>
+        <p class="division-hero__intro">{detail.intro[0]}</p>
+        <div class="division-hero__actions">
+          <a class="button button--primary" href="/contact">
+            {division.ctaLabel}
+            <ArrowIcon />
+          </a>
+          <a class="text-link" href="/solutions">
+            All solutions
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+
+      <aside class="division-brief reveal" style="--reveal-delay: 100ms" aria-label="Division brief">
+        <div class="division-brief__top">
+          <span class="division-brief__number" aria-hidden="true">{division.number}</span>
+          <span class="division-brief__kicker">NBS / Division brief</span>
+        </div>
+        <p class="division-brief__positioning">{division.positioning}</p>
+        <div class="division-brief__block">
+          <span class="division-brief__label">Problems addressed</span>
+          <ul>
+            {division.problems.map((problem) => <li>{problem}</li>)}
+          </ul>
+        </div>
+        <div class="division-brief__foot">
+          <span>{services.length} capabilities</span>
+          <span>{detail.phases.length} engagement phases</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Engagement flow -->
+  <section class="flow-section section section--neutral" aria-labelledby="flow-title">
+    <div class="container flow-section__grid">
+      <div class="flow-section__intro reveal">
+        <p class="eyebrow">How the work moves</p>
+        <h2 id="flow-title">A clear line from context to working system.</h2>
+        <p>{detail.intro[1]}</p>
+      </div>
+      <div class="flow-section__diagram reveal" style="--reveal-delay: 80ms">
+        <ProcessRail
+          steps={detail.flow}
+          number={`${division.number}.1`}
+          input={detail.railInput}
+          output={detail.railOutput}
+          accent={division.accent}
+          caption={detail.railCaption}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / capabilities -->
+  <section class="capabilities section" aria-labelledby="capabilities-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="capabilities-title">What we can bring to this division.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            These capabilities are configured around the engagement. We select what the problem
+            requires rather than selling isolated deliverables.
+          </p>
+        </div>
+      </div>
+
+      <ol class="capability-grid">
+        {
+          services.map((service, index) => (
+            <li class="capability-item reveal" style={`--reveal-delay: ${(index % 4) * 55}ms`}>
+              <span class="capability-item__number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{service.name}</h3>
+                <p>{service.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Engagement phases + typical outputs -->
+  <section class="engagement section section--dark on-dark" aria-labelledby="engagement-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">Engagement sequence</p>
+          <h2 id="engagement-title">How we work together.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            The sequence below describes a typical engagement. Depth and duration depend on the
+            scope agreed at the outset.
+          </p>
+        </div>
+      </div>
+
+      <div class="engagement__grid">
+        <ol class="phase-list">
+          {
+            detail.phases.map((phase, index) => (
+              <li class="phase reveal" style={`--reveal-delay: ${index * 70}ms`}>
+                <span class="phase__number" aria-hidden="true">{phase.number}</span>
+                <div class="phase__body">
+                  <h3>{phase.title}</h3>
+                  <p class="phase__activity">{phase.activity}</p>
+                  <p class="phase__output">
+                    <span>Output</span>
+                    {phase.output}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+
+        <aside class="outputs-panel reveal" style="--reveal-delay: 120ms" aria-label="Typical outputs">
+          <p class="outputs-panel__label">Typical outputs</p>
+          <ul>
+            {detail.outputs.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="outputs-panel__note">
+            Outputs are agreed per engagement. Nothing here is a fixed package or a performance
+            guarantee.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connected disciplines -->
+  <section class="connections section section--neutral" aria-labelledby="connections-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">One connected business</p>
+          <h2 id="connections-title">Where this division meets the others.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            Problems rarely stay inside one function. These are the natural hand-offs when work in
+            this division connects to the wider system.
+          </p>
+        </div>
+      </div>
+
+      <ol class="connection-list">
+        {
+          detail.connections.map((connection, index) => {
+            const target = divisions.find((item) => item.id === connection.division);
+            return (
+              <li class={`connection-row connection-row--${target?.accent ?? "teal"} reveal`} style={`--reveal-delay: ${index * 65}ms`}>
+                <span class="connection-row__number" aria-hidden="true">{target?.number}</span>
+                <div>
+                  <h3>
+                    <a href={target?.slug}>{target?.name}</a>
+                  </h3>
+                  <p>{connection.handoff}</p>
+                </div>
+                <a class="connection-row__link" href={target?.slug} aria-label={`Explore ${target?.name}`}>
+                  <ArrowIcon size={20} direction="up-right" />
+                </a>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Related insight -->
+  {
+    relatedArticle && (
+      <section class="related-insight section section--compact" aria-labelledby="related-title">
+        <div class="container related-insight__inner reveal">
+          <div>
+            <p class="eyebrow">From Insights</p>
+            <h2 id="related-title">Further reading</h2>
+          </div>
+          <article class="related-card">
+            <span class="related-card__meta">
+              {relatedArticle.data.category} · {relatedArticle.data.readingTime}
+            </span>
+            <h3>
+              <a href={`/insights/${relatedArticle.id}`}>{relatedArticle.data.title}</a>
+            </h3>
+            <p>{relatedArticle.data.description}</p>
+            <a class="text-link" href={`/insights/${relatedArticle.id}`}>
+              Read the article
+              <ArrowIcon />
+            </a>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <SolutionsCTA
+    eyebrow="Start the conversation"
+    title={`Talk to us about ${division.shortName.toLowerCase()}.`}
+    copy={division.positioning}
+    label={division.ctaLabel}
+    note={detail.ctaNote}
+    secondary={{ label: `Next: ${nextDivision.name}`, href: nextDivision.slug }}
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .division-hero {
+    --division-accent: var(--color-teal);
+    --division-ink: var(--color-teal-ink);
+    --division-on-dark: var(--color-teal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .division-hero--blue {
+    --division-accent: var(--color-blue);
+    --division-ink: var(--color-blue-ink);
+    --division-on-dark: var(--color-blue-light);
+  }
+
+  .division-hero--coral {
+    --division-accent: var(--color-coral);
+    --division-ink: var(--color-coral-ink);
+    --division-on-dark: var(--color-coral);
+  }
+
+  .division-hero--slate {
+    --division-accent: var(--color-navy);
+    --division-ink: var(--color-navy);
+    --division-on-dark: var(--color-muted-light);
+  }
+
+  .division-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    width: 50%;
+    background-image: var(--pattern-grid-light);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .division-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .division-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.35rem;
+  }
+
+  .division-hero h1 {
+    font-size: clamp(2.85rem, 1.6rem + 4.3vw, 5.4rem);
+  }
+
+  .division-hero__tagline {
+    color: var(--division-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 0.95rem + 0.75vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .division-hero .lead {
+    max-width: 38rem;
+    color: var(--color-navy);
+  }
+
+  .division-hero__intro {
+    max-width: 38rem;
+    color: var(--color-muted);
+    font-size: 0.975rem;
+    line-height: 1.72;
+  }
+
+  .division-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .division-brief {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 3.2vw, 2.75rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-top: 4px solid var(--division-on-dark);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-md);
+  }
+
+  .division-brief__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .division-brief__number {
+    color: var(--division-on-dark);
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .division-brief__kicker {
+    color: var(--color-muted-light);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .division-brief__positioning {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.65rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+  }
+
+  .division-brief__label {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .division-brief__block ul {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .division-brief__block li {
+    position: relative;
+    padding-left: 0.95rem;
+    color: #dbe5e9;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .division-brief__block li::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--division-on-dark);
+  }
+
+  .division-brief__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--color-muted-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Flow */
+  .flow-section__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .flow-section__intro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .flow-section__intro h2 {
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.35rem + 2.2vw, 3.35rem);
+  }
+
+  .flow-section__intro p:last-child {
+    max-width: 31rem;
+    color: var(--color-muted);
+    font-size: 0.975rem;
+    line-height: 1.7;
+  }
+
+  /* Capabilities */
+  .capability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 5rem);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .capability-item {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: clamp(1.25rem, 2.4vw, 1.85rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .capability-item__number {
+    color: var(--color-coral-ink);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+
+  .capability-item h3 {
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 650;
+  }
+
+  .capability-item p {
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+
+  /* Engagement */
+  .engagement__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.55fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .phase-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .phase__number {
+    color: var(--color-teal);
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .phase h3 {
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.8rem);
+    font-weight: 600;
+  }
+
+  .phase__activity {
+    max-width: 40rem;
+    margin-top: 0.65rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  .phase__output {
+    display: grid;
+    gap: 0.2rem;
+    max-width: 40rem;
+    margin-top: 0.95rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--color-teal);
+    color: #dbe5e9;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .phase__output span {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .outputs-panel {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    background: var(--color-navy-soft);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-xs);
+  }
+
+  .outputs-panel__label {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .outputs-panel ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .outputs-panel li {
+    position: relative;
+    padding-left: 1rem;
+    color: #e2eaed;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .outputs-panel li::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--color-coral);
+  }
+
+  .outputs-panel__note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--color-muted-light);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  /* Connections */
+  .connection-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .connection-row {
+    --conn-ink: var(--color-teal-ink);
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) 3rem;
+    gap: 1rem clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+    padding-block: clamp(1.35rem, 2.5vw, 1.9rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .connection-row--blue {
+    --conn-ink: var(--color-blue-ink);
+  }
+
+  .connection-row--coral {
+    --conn-ink: var(--color-coral-ink);
+  }
+
+  .connection-row--slate {
+    --conn-ink: var(--color-navy);
+  }
+
+  .connection-row__number {
+    color: var(--conn-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+
+  .connection-row h3 {
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.65rem);
+  }
+
+  .connection-row h3 a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .connection-row:hover h3 a,
+  .connection-row h3 a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .connection-row p {
+    max-width: 44rem;
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .connection-row__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
+  }
+
+  .connection-row__link:hover {
+    border-color: var(--conn-ink);
+    background: var(--conn-ink);
+    color: var(--color-white);
+  }
+
+  /* Related insight */
+  .related-insight__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .related-insight h2 {
+    margin-top: 1rem;
+    font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem);
+  }
+
+  .related-card {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-neutral);
+    border-left: 3px solid var(--color-coral);
+    border-radius: var(--radius-xs);
+  }
+
+  .related-card__meta {
+    color: var(--color-teal-ink);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .related-card h3 {
+    font-size: clamp(1.3rem, 1.05rem + 1vw, 1.85rem);
+  }
+
+  .related-card h3 a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .related-card h3 a:hover,
+  .related-card h3 a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .related-card > p {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .related-card .text-link {
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 1024px) {
+    .division-hero__grid,
+    .flow-section__grid,
+    .engagement__grid,
+    .related-insight__inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .division-brief {
+      max-width: 36rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .capability-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .connection-row {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+
+    .connection-row__link {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .phase {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .phase__number {
+      font-size: 1.6rem;
+    }
+  }
+</style>

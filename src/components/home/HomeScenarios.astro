@@ -1,0 +1,397 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import { getDivision } from "../../data/divisions";
+import type { DivisionId } from "../../data/services";
+
+type Scenario = {
+  letter: string;
+  title: string;
+  situation: string;
+  steps: string[];
+  divisions: DivisionId[];
+};
+
+const scenarios: Scenario[] = [
+  {
+    letter: "A",
+    title: "Customer acquisition has stalled.",
+    situation:
+      "Enquiries arrive through several channels, but follow-up is inconsistent, qualification is informal and management cannot see where opportunities get stuck.",
+    steps: [
+      "Business assessment",
+      "Target market and prospect research",
+      "Sales process and pipeline design",
+      "CRM configuration",
+      "Follow-up automation",
+    ],
+    divisions: ["business-advisory", "sales-growth", "ai-digital"],
+  },
+  {
+    letter: "B",
+    title: "Operations rely on manual work.",
+    situation:
+      "Customer requests, invoices and internal approvals move through email and spreadsheets. Skilled staff spend hours re-keying information and chasing updates.",
+    steps: [
+      "Process assessment",
+      "Workflow automation",
+      "AI document processing",
+      "System integration",
+      "Staff training",
+    ],
+    divisions: ["business-advisory", "ai-digital", "learning"],
+  },
+  {
+    letter: "C",
+    title: "The business is exploring AI without a clear starting point.",
+    situation:
+      "Leadership sees potential in AI but is unsure where it is appropriate, what data is needed, what it will cost and how to manage risk.",
+    steps: [
+      "AI opportunity assessment",
+      "Solution design and business case",
+      "Bounded prototype",
+      "Integration and rollout",
+      "Responsible AI training",
+    ],
+    divisions: ["business-advisory", "ai-digital", "learning"],
+  },
+];
+
+const rows = scenarios.map((scenario) => ({
+  ...scenario,
+  tags: scenario.divisions.map((division) => getDivision(division)),
+}));
+---
+
+<section class="scenarios section" id="scenarios" aria-labelledby="scenarios-title">
+  <div class="container">
+    <div class="scenarios__layout">
+      <div class="scenarios__intro">
+        <p class="eyebrow reveal">Illustrative business scenarios</p>
+        <h2 id="scenarios-title" class="reveal">What a connected engagement can look like.</h2>
+        <p class="scenarios__lead reveal" style="--reveal-delay: 70ms">
+          Every business starts somewhere different. These examples show how challenges can be
+          addressed across more than one NBS division rather than through an isolated service.
+        </p>
+
+        <div class="scenarios__disclaimer reveal" style="--reveal-delay: 110ms">
+          <span>Important</span>
+          <p>
+            These are illustrative scenarios only. They are not client case studies, projections or
+            guarantees of results.
+          </p>
+        </div>
+
+        <a class="text-link reveal" href="/solutions" style="--reveal-delay: 150ms">
+          Explore our solutions
+          <ArrowIcon />
+        </a>
+      </div>
+
+      <ol class="scenario-list">
+        {
+          rows.map((scenario, index) => (
+            <li class="scenario reveal" style={`--reveal-delay: ${index * 70}ms`}>
+              <div class="scenario__head">
+                <span class="scenario__letter" aria-hidden="true">
+                  {scenario.letter}
+                </span>
+                <div>
+                  <p class="scenario__label">Illustrative scenario {scenario.letter}</p>
+                  <h3>{scenario.title}</h3>
+                </div>
+              </div>
+
+              <div class="scenario__body">
+                <div class="scenario__block">
+                  <span class="scenario__kicker">The situation</span>
+                  <p>{scenario.situation}</p>
+                </div>
+                <div class="scenario__block">
+                  <span class="scenario__kicker">Possible NBS intervention</span>
+                  <ol class="scenario__steps">
+                    {scenario.steps.map((step, stepIndex) => (
+                      <li>
+                        <span aria-hidden="true">{String(stepIndex + 1).padStart(2, "0")}</span>
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+
+              <div class="scenario__foot">
+                <span class="scenario__kicker">Divisions involved</span>
+                <div class="scenario__tags">
+                  {scenario.tags.map((tag) => (
+                    <a class={`scenario-tag scenario-tag--${tag.accent}`} href={tag.slug}>
+                      {tag.shortName}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scenarios {
+    background: var(--color-white);
+  }
+
+  .scenarios__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(2.5rem, 6vw, 6.5rem);
+    align-items: start;
+  }
+
+  .scenarios__intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    display: grid;
+    gap: 1.3rem;
+    justify-items: start;
+  }
+
+  .scenarios__intro h2 {
+    margin-top: 0.1rem;
+  }
+
+  .scenarios__lead {
+    color: var(--color-muted);
+    font-size: 0.9875rem;
+    line-height: 1.72;
+  }
+
+  .scenarios__disclaimer {
+    display: grid;
+    grid-template-columns: 2px minmax(0, 1fr);
+    gap: 1rem;
+    margin-block: 0.25rem 0.35rem;
+    padding: 0.9rem 1rem 0.9rem 0;
+    background: var(--color-coral-tint);
+    border-left: 2px solid var(--color-coral);
+  }
+
+  .scenarios__disclaimer span {
+    display: block;
+    grid-column: 2;
+    margin-bottom: -0.65rem;
+    color: var(--color-coral-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .scenarios__disclaimer p {
+    grid-column: 2;
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .scenario-list {
+    border-top: 1px solid var(--color-navy);
+  }
+
+  .scenario {
+    padding-block: clamp(1.5rem, 2.8vw, 2.15rem);
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  .scenario__head {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  .scenario__letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-navy);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .scenario__label {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .scenario__head h3 {
+    margin-top: 0.35rem;
+    max-width: 24ch;
+    font-size: clamp(1.4rem, 1.12rem + 0.85vw, 1.95rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.16;
+  }
+
+  .scenario__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: 1.35rem;
+    padding-left: 2.9rem;
+  }
+
+  .scenario__kicker {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--color-teal-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .scenario__block > p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .scenario__steps {
+    display: grid;
+  }
+
+  .scenario__steps li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.6rem;
+    padding-block: 0.48rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-navy);
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .scenario__steps li:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .scenario__steps li span {
+    color: var(--color-blue-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding-top: 0.2rem;
+  }
+
+  .scenario__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.8rem;
+    margin-top: 1.25rem;
+    padding-left: 2.9rem;
+  }
+
+  .scenario__foot .scenario__kicker {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .scenario__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .scenario-tag {
+    --tag-dot: var(--color-teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.9rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .scenario-tag::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--tag-dot);
+  }
+
+  .scenario-tag--blue {
+    --tag-dot: var(--color-blue);
+  }
+
+  .scenario-tag--coral {
+    --tag-dot: var(--color-coral);
+  }
+
+  .scenario-tag--slate {
+    --tag-dot: var(--color-muted);
+  }
+
+  .scenario-tag:hover {
+    border-color: var(--color-navy);
+    background: var(--color-neutral);
+  }
+
+  @media (max-width: 960px) {
+    .scenarios__layout {
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    .scenarios__intro {
+      position: static;
+      max-width: 42rem;
+    }
+
+    .scenario__body {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .scenario__body,
+    .scenario__foot {
+      padding-left: 0;
+    }
+
+    .scenario__head {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .scenario__letter {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+</style>

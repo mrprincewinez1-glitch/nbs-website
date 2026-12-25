@@ -1,0 +1,607 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowIcon from "../components/ArrowIcon.astro";
+import SolutionsCTA from "../components/solutions/SolutionsCTA.astro";
+import { aboutFacts, principles } from "../data/about";
+import { divisions } from "../data/divisions";
+import { entryPoints } from "../data/solutions";
+import { site } from "../config/site";
+
+const title = "About NBS | NewWorld Business Solutions";
+const description =
+  "Learn about NewWorld Business Solutions: our mission, vision, operating principles and four connected divisions serving organisations in Ghana, Africa and internationally.";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const aboutUrl = new URL("/about", origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About NewWorld Business Solutions",
+    url: aboutUrl,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+    about: {
+      "@type": "Organization",
+      name: site.name,
+      alternateName: site.abbreviation,
+      url: origin.href,
+      slogan: site.tagline,
+      description: site.description,
+      areaServed: { "@type": "Country", name: "Ghana" },
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "About", item: aboutUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="about-hero section" aria-labelledby="about-title">
+    <div class="container about-hero__grid">
+      <div class="about-hero__copy reveal">
+        <p class="eyebrow">About NBS</p>
+        <h1 id="about-title">Practical transformation, built as one connected system.</h1>
+        <p class="lead">{site.description}</p>
+        <div class="about-hero__actions">
+          <a class="button button--primary" href="/solutions">
+            Explore our solutions
+            <ArrowIcon />
+          </a>
+          <a class="text-link" href="/approach">
+            See how we work
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+      <aside class="about-motto reveal" style="--reveal-delay: 100ms" aria-label="NBS motto">
+        <span class="about-motto__label">Our motto</span>
+        <p>{site.motto}</p>
+        <span class="about-motto__foot">{site.abbreviation} · {site.contact.coverage}</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Mission and vision -->
+  <section class="purpose section section--dark on-dark" aria-labelledby="purpose-title">
+    <div class="container">
+      <div class="purpose__head reveal">
+        <p class="eyebrow">Why we exist</p>
+        <h2 id="purpose-title">Mission and vision</h2>
+      </div>
+      <div class="purpose__grid">
+        <article class="purpose-card purpose-card--teal reveal">
+          <span class="purpose-card__label">Mission</span>
+          <p>{site.mission}</p>
+        </article>
+        <article class="purpose-card purpose-card--coral reveal" style="--reveal-delay: 90ms">
+          <span class="purpose-card__label">Vision</span>
+          <p>{site.vision}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="principles section section--neutral" aria-labelledby="principles-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">How we think</p>
+          <h2 id="principles-title">Four principles behind the work.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            These principles shape how every engagement is scoped and delivered, whether it starts
+            with strategy, sales, technology or training.
+          </p>
+        </div>
+      </div>
+
+      <ol class="principle-list">
+        {
+          principles.map((principle, index) => (
+            <li class="principle reveal" style={`--reveal-delay: ${index * 65}ms`}>
+              <span class="principle__number" aria-hidden="true">{principle.number}</span>
+              <div>
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- One connected business -->
+  <section class="about-system section" aria-labelledby="about-system-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">The NBS system</p>
+          <h2 id="about-system-title">Four disciplines. One view of the business.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            Each division can be engaged on its own. When a problem crosses functions, the divisions
+            connect around the same evidence and the same plan.
+          </p>
+          <a class="text-link" href="/solutions">
+            Compare the divisions
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+
+      <ol class="division-strip">
+        {
+          divisions.map((division, index) => (
+            <li class={`division-strip__item division-strip__item--${division.accent} reveal`} style={`--reveal-delay: ${index * 65}ms`}>
+              <span class="division-strip__number" aria-hidden="true">{division.number}</span>
+              <h3><a href={division.slug}>{division.name}</a></h3>
+              <p class="division-strip__tagline">{division.tagline}</p>
+              <p class="division-strip__summary">{division.summary}</p>
+              <a class="text-link" href={division.slug}>
+                Explore division
+                <ArrowIcon />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Facts + starting points -->
+  <section class="about-facts section section--neutral" aria-labelledby="about-facts-title">
+    <div class="container about-facts__grid">
+      <div class="reveal">
+        <p class="eyebrow">At a glance</p>
+        <h2 id="about-facts-title">What NBS is, without the claims.</h2>
+        <p class="about-facts__note">
+          We do not publish client lists, testimonials, staff counts or performance figures that
+          have not been verified. This page describes the company's scope and approach only.
+        </p>
+      </div>
+      <dl class="fact-list reveal" style="--reveal-delay: 90ms">
+        {aboutFacts.map((fact) => (
+          <div class="fact-row">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="about-start section section--compact" aria-labelledby="about-start-title">
+    <div class="container about-start__inner reveal">
+      <div>
+        <p class="eyebrow">Where to begin</p>
+        <h2 id="about-start-title">Start with the constraint you feel most.</h2>
+      </div>
+      <ol class="start-list">
+        {
+          entryPoints.map((point) => (
+            <li>
+              <a href={`/solutions/${point.recommended}`}>{point.situation}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <SolutionsCTA
+    eyebrow="Free 30-minute discovery call"
+    title="Tell us what is constraining the business."
+    copy="Request a free 30-minute discovery call and we will work out which disciplines belong in the response and what a sensible first step looks like."
+    label="Book a free consultation"
+    note="Engagements are scoped around your objectives and constraints."
+    secondary={{ label: "Read our approach", href: "/approach" }}
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .about-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    width: 48%;
+    background-image: var(--pattern-grid-light);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .about-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .about-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .about-hero h1 {
+    max-width: 17ch;
+    font-size: clamp(2.8rem, 1.65rem + 4vw, 5.35rem);
+  }
+
+  .about-hero .lead {
+    max-width: 40rem;
+    color: var(--color-muted);
+  }
+
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .about-motto {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 17rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-top: 4px solid var(--color-coral);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-motto__label,
+  .about-motto__foot {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .about-motto p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .about-motto__foot {
+    color: var(--color-muted-light);
+  }
+
+  /* Purpose */
+  .purpose {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-navy);
+  }
+
+  .purpose::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--pattern-grid-dark);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(120deg, #000 0%, transparent 75%);
+    mask-image: linear-gradient(120deg, #000 0%, transparent 75%);
+    pointer-events: none;
+  }
+
+  .purpose__head {
+    position: relative;
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .purpose h2 {
+    font-size: clamp(2.2rem, 1.45rem + 2.6vw, 3.8rem);
+  }
+
+  .purpose__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .purpose-card {
+    --card-accent: var(--color-teal);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    background: var(--color-navy-soft);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 3px solid var(--card-accent);
+    border-radius: var(--radius-xs);
+  }
+
+  .purpose-card--coral {
+    --card-accent: var(--color-coral);
+  }
+
+  .purpose-card__label {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .purpose-card p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 1.05rem + 1vw, 1.95rem);
+    font-weight: 550;
+    line-height: 1.36;
+    letter-spacing: -0.025em;
+    color: var(--color-white);
+  }
+
+  /* Principles */
+  .principle-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.5rem, 3vw, 2.15rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .principle__number {
+    color: var(--color-teal-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .principle h3 {
+    font-size: clamp(1.3rem, 1.05rem + 0.9vw, 1.8rem);
+    font-weight: 600;
+  }
+
+  .principle p {
+    max-width: 46rem;
+    margin-top: 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  /* Division strip */
+  .division-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .division-strip__item {
+    --strip-ink: var(--color-teal-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: clamp(1.75rem, 3.2vw, 2.5rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .division-strip__item--blue {
+    --strip-ink: var(--color-blue-ink);
+  }
+
+  .division-strip__item--coral {
+    --strip-ink: var(--color-coral-ink);
+  }
+
+  .division-strip__item--slate {
+    --strip-ink: var(--color-navy);
+  }
+
+  .division-strip__number {
+    color: var(--strip-ink);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .division-strip h3 {
+    margin-top: 0.65rem;
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  }
+
+  .division-strip h3 a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .division-strip h3 a:hover,
+  .division-strip h3 a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .division-strip__tagline {
+    margin-top: 0.35rem;
+    color: var(--strip-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .division-strip__summary {
+    max-width: 34rem;
+    margin-top: 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .division-strip .text-link {
+    margin-top: 1rem;
+  }
+
+  /* Facts */
+  .about-facts__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .about-facts h2 {
+    margin-top: 1rem;
+    max-width: 14ch;
+    font-size: clamp(2rem, 1.35rem + 2.2vw, 3.35rem);
+  }
+
+  .about-facts__note {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.68;
+  }
+
+  .fact-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .fact-row dt {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .fact-row dd {
+    color: var(--color-navy);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.5;
+  }
+
+  /* Starting points */
+  .about-start__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .about-start h2 {
+    margin-top: 1rem;
+    max-width: 15ch;
+    font-size: clamp(1.85rem, 1.25rem + 2vw, 2.85rem);
+  }
+
+  .start-list {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .start-list li {
+    padding-block: 0.95rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .start-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .start-list a::after {
+    content: "→";
+    color: var(--color-coral-ink);
+    font-family: var(--font-body);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .start-list a:hover::after {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 1024px) {
+    .about-hero__grid,
+    .about-facts__grid,
+    .about-start__inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .about-motto {
+      min-height: 0;
+      max-width: 32rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .purpose__grid,
+    .division-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .principle {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .principle__number {
+      font-size: 1.5rem;
+    }
+
+    .fact-row {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+  }
+</style>

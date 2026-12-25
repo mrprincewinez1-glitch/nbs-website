@@ -1,0 +1,884 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowIcon from "../components/ArrowIcon.astro";
+import { site, hasContactChannel } from "../config/site";
+import { enquiryTopics } from "../config/enquiry";
+
+const configured = hasContactChannel();
+const whatsapp = site.contact.whatsapp.replace(/\D+/g, "");
+const email = site.contact.email.trim();
+
+const title = "Book a Free Consultation | NewWorld Business Solutions";
+const description =
+  "Book a free 30-minute discovery call with NewWorld Business Solutions. Prepare your enquiry and send it through WhatsApp or email, or copy the message to send yourself.";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const contactUrl = new URL("/contact", origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact NewWorld Business Solutions",
+    url: contactUrl,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Contact", item: contactUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} noindex={!configured} schema={schema}>
+  <!-- Hero -->
+  <section class="contact-hero section section--compact section--neutral" aria-labelledby="contact-title">
+    <div class="container contact-hero__grid">
+      <div class="reveal">
+        <p class="eyebrow">Free 30-minute discovery call</p>
+        <h1 id="contact-title">Book a free consultation.</h1>
+        <p class="lead">
+          Tell us what is constraining the business. We will use it to plan a free 30-minute
+          discovery call, work out which disciplines belong in the response, and agree a sensible
+          first step.
+        </p>
+      </div>
+      <aside class="contact-status reveal" style="--reveal-delay: 90ms" aria-label="Enquiry delivery status">
+        <span class="contact-status__tag">Enquiry handling</span>
+        <p class="contact-status__statement">
+          {
+            configured
+              ? "This form prepares your message and lets you send it through your own WhatsApp or email app."
+              : "Public contact channels are not configured yet. You can prepare and copy a message below, but this website cannot deliver it."
+          }
+        </p>
+        <ul class="contact-status__channels">
+          <li>
+            <span>WhatsApp</span>
+            <strong class={whatsapp ? "is-ready" : "is-pending"}>
+              {whatsapp ? "Configured" : "Not configured"}
+            </strong>
+          </li>
+          <li>
+            <span>Email</span>
+            <strong class={email ? "is-ready" : "is-pending"}>
+              {email ? "Configured" : "Not configured"}
+            </strong>
+          </li>
+          <li>
+            <span>Copy message</span>
+            <strong class="is-ready">Available</strong>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Form + explanation -->
+  <section class="contact-main section" aria-labelledby="enquiry-form-title">
+    <div class="container contact-main__grid">
+      <div class="form-panel reveal" data-enquiry-form-root>
+        {
+          !configured && (
+            <div class="notice notice--coral" role="note">
+              <strong>Channels pending</strong>
+              <p>
+                No WhatsApp number or email address has been published for this site yet. The form
+                below is fully usable for composing and copying an enquiry, but it will not send
+                anything until a real destination is configured in
+                <code>src/config/site.ts</code>.
+              </p>
+            </div>
+          )
+        }
+        {
+          site.demoMode && (
+            <div class="notice notice--neutral" role="note">
+              <strong>Honest states</strong>
+              <p>
+                This page never claims an enquiry was delivered. A prepared message is only sent
+                when you choose to send it in your own WhatsApp or email app.
+              </p>
+            </div>
+          )
+        }
+
+        <h2 id="enquiry-form-title">Prepare your enquiry</h2>
+        <p class="form-panel__intro">
+          Fields marked <span aria-hidden="true">*</span> are required. Nothing is submitted to a
+          server or stored by this website.
+        </p>
+
+        <form data-enquiry novalidate>
+          <div class="field">
+            <label for="enquiry-name">Your name <span aria-hidden="true">*</span></label>
+            <input
+              id="enquiry-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="enquiry-name-error"
+            />
+            <p class="field__error" id="enquiry-name-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="enquiry-organisation">Organisation <span class="field__optional">(optional)</span></label>
+            <input
+              id="enquiry-organisation"
+              name="organisation"
+              type="text"
+              autocomplete="organization"
+            />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="enquiry-email">Email address</label>
+              <input
+                id="enquiry-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                aria-describedby="enquiry-reply-hint enquiry-email-error"
+              />
+              <p class="field__error" id="enquiry-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="enquiry-phone">Phone or WhatsApp</label>
+              <input
+                id="enquiry-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                aria-describedby="enquiry-reply-hint enquiry-phone-error"
+              />
+              <p class="field__error" id="enquiry-phone-error" hidden></p>
+            </div>
+          </div>
+          <p class="field-hint" id="enquiry-reply-hint">
+            Provide at least one way to reply <span aria-hidden="true">*</span>.
+          </p>
+          <p class="field__error field__error--group" id="enquiry-reply-error" hidden></p>
+
+          <div class="field">
+            <label for="enquiry-topic">Topic <span aria-hidden="true">*</span></label>
+            <select
+              id="enquiry-topic"
+              name="topic"
+              required
+              aria-describedby="enquiry-topic-error"
+            >
+              <option value="">Select a topic</option>
+              {enquiryTopics.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+            <p class="field__error" id="enquiry-topic-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="enquiry-message">What is happening in the business? <span aria-hidden="true">*</span></label>
+            <textarea
+              id="enquiry-message"
+              name="message"
+              rows="6"
+              required
+              aria-describedby="enquiry-message-error"
+              placeholder="Share the constraint, the context and what you would like to change."
+            ></textarea>
+            <p class="field__error" id="enquiry-message-error" hidden></p>
+          </div>
+
+          <div class="form-actions">
+            <button class="button button--primary" type="submit">
+              Prepare enquiry
+              <ArrowIcon />
+            </button>
+            <p>Prepares a message for review. Nothing is sent automatically.</p>
+          </div>
+        </form>
+
+        <noscript>
+          <p class="notice notice--neutral">
+            JavaScript is required to format and hand off an enquiry. Please enable it, or use a
+            published contact channel directly once available.
+          </p>
+        </noscript>
+
+        <section class="prepared" data-prepared hidden aria-labelledby="prepared-title">
+          <p class="eyebrow">Ready to send</p>
+          <h3 id="prepared-title">Your enquiry is prepared.</h3>
+          <p class="prepared__note">
+            Review the message below, then choose a handoff. No message has been sent yet.
+          </p>
+          <label class="prepared__label" for="prepared-text">Prepared message</label>
+          <textarea id="prepared-text" class="prepared__text" rows="9" readonly data-prepared-text></textarea>
+
+          <div class="prepared__actions">
+            <a
+              class="button button--teal"
+              data-whatsapp
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              Open WhatsApp
+              <ArrowIcon />
+            </a>
+            <a class="button button--primary" data-email href="#" hidden>
+              Open email app
+              <ArrowIcon />
+            </a>
+            <button class="button button--outline-dark" type="button" data-copy>
+              Copy message
+            </button>
+          </div>
+          <p class="prepared__status" role="status" aria-live="polite" data-status></p>
+          <p class="prepared__footnote">
+            WhatsApp and email open in the app you choose; only you decide whether to send. Copying
+            keeps the text on your device for you to paste elsewhere.
+          </p>
+        </section>
+      </div>
+
+      <aside class="handoff-panel reveal" style="--reveal-delay: 100ms" aria-label="How booking your consultation works">
+        <span class="handoff-panel__kicker">NBS / Consultation guide</span>
+        <h2>How booking your consultation works.</h2>
+        <ol class="handoff-steps">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Describe the constraint</h3>
+              <p>
+                Give enough context for us to understand the problem, your objectives and how to
+                reach you.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Choose the handoff</h3>
+              <p>
+                Open WhatsApp or your email app with the message filled in, or copy the text to use
+                wherever you prefer.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Send it yourself</h3>
+              <p>
+                Nothing leaves your device until you send it. We respond through the channel you
+                choose to confirm a time for your free 30-minute discovery call.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <dl class="handoff-facts">
+          <div>
+            <dt>Location</dt>
+            <dd>{site.contact.location}</dd>
+          </div>
+          <div>
+            <dt>Coverage</dt>
+            <dd>{site.contact.coverage}</dd>
+          </div>
+          <div>
+            <dt>Availability</dt>
+            <dd>{site.contact.availability}</dd>
+          </div>
+          {
+            email && (
+              <div>
+                <dt>Email</dt>
+                <dd><a href={`mailto:${email}`}>{email}</a></dd>
+              </div>
+            )
+          }
+        </dl>
+
+        <p class="handoff-privacy">
+          See the <a href="/privacy">privacy information (draft)</a> for how this site handles
+          information. Legal and contact details are still being finalised.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import {
+    buildEmailHref,
+    buildWhatsAppHref,
+    formatEnquiryMessage,
+    type EnquiryFields,
+  } from "../config/enquiry";
+
+  const root = document.querySelector<HTMLElement>("[data-enquiry-form-root]");
+  const form = root?.querySelector<HTMLFormElement>("[data-enquiry]");
+  const prepared = root?.querySelector<HTMLElement>("[data-prepared]");
+  const preparedText = root?.querySelector<HTMLTextAreaElement>("[data-prepared-text]");
+  const whatsappLink = root?.querySelector<HTMLAnchorElement>("[data-whatsapp]");
+  const emailLink = root?.querySelector<HTMLAnchorElement>("[data-email]");
+  const copyButton = root?.querySelector<HTMLButtonElement>("[data-copy]");
+  const status = root?.querySelector<HTMLElement>("[data-status]");
+
+  type FieldKey = keyof EnquiryFields;
+  const fieldKeys: FieldKey[] = ["name", "organisation", "email", "phone", "topic", "message"];
+
+  const getFields = (): EnquiryFields => {
+    const data = new FormData(form!);
+    return {
+      name: String(data.get("name") ?? "").trim(),
+      organisation: String(data.get("organisation") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      topic: String(data.get("topic") ?? "").trim(),
+      message: String(data.get("message") ?? "").trim(),
+    };
+  };
+
+  const showError = (key: FieldKey | "reply", message: string) => {
+    const input = key === "reply" ? null : form?.querySelector<HTMLElement>(`[name="${key}"]`);
+    const error = root?.querySelector<HTMLElement>(`#enquiry-${key}-error`);
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    }
+    if (input) {
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+  };
+
+  const validate = (fields: EnquiryFields): FieldKey | "reply" | null => {
+    let first: FieldKey | "reply" | null = null;
+    const fail = (key: FieldKey | "reply", message: string) => {
+      showError(key, message);
+      if (!first) first = key;
+    };
+
+    showError("reply", "");
+    fieldKeys.forEach((key) => showError(key, ""));
+
+    if (fields.name.length < 2) fail("name", "Enter your name (at least 2 characters).");
+    if (!fields.topic) fail("topic", "Select a topic for your enquiry.");
+    if (fields.message.length < 10) fail("message", "Describe your enquiry in at least 10 characters.");
+
+    if (!fields.email && !fields.phone) {
+      fail("reply", "Provide an email address or a phone / WhatsApp number so we can reply.");
+    }
+    if (fields.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+      fail("email", "Enter a valid email address, or leave it blank.");
+    }
+    if (fields.phone) {
+      const digits = fields.phone.replace(/\D+/g, "");
+      if (!/^[+\d\s().-]+$/.test(fields.phone) || digits.length < 7) {
+        fail("phone", "Enter a valid phone number, or leave it blank.");
+      }
+    }
+    return first;
+  };
+
+  const copyText = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fall through to the legacy copy path.
+    }
+    try {
+      const helper = document.createElement("textarea");
+      helper.value = text;
+      helper.setAttribute("readonly", "");
+      helper.style.position = "fixed";
+      helper.style.left = "-9999px";
+      document.body.appendChild(helper);
+      helper.select();
+      const legacyCopy = (document as Document & { execCommand?: (command: string) => boolean })
+        .execCommand;
+      const ok = legacyCopy ? legacyCopy.call(document, "copy") : false;
+      helper.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const fields = getFields();
+    const invalid = validate(fields);
+    if (invalid) {
+      const focusTarget =
+        invalid === "reply"
+          ? form.querySelector<HTMLElement>("#enquiry-email")
+          : form.querySelector<HTMLElement>(`[name="${invalid}"]`);
+      focusTarget?.focus();
+      if (status) status.textContent = "";
+      prepared && (prepared.hidden = true);
+      return;
+    }
+
+    const message = formatEnquiryMessage(fields);
+    if (preparedText) preparedText.value = message;
+
+    const waHref = buildWhatsAppHref(fields);
+    if (whatsappLink) {
+      whatsappLink.hidden = !waHref;
+      if (waHref) whatsappLink.href = waHref;
+    }
+
+    const mailHref = buildEmailHref(fields);
+    if (emailLink) {
+      emailLink.hidden = !mailHref;
+      if (mailHref) emailLink.href = mailHref;
+    }
+
+    if (prepared) {
+      prepared.hidden = false;
+      prepared.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    if (status) status.textContent = "Your message is ready. Choose a handoff below. Nothing has been sent yet.";
+  });
+
+  copyButton?.addEventListener("click", async () => {
+    const text = preparedText?.value ?? "";
+    if (!text) return;
+    const copied = await copyText(text);
+    if (status) {
+      status.textContent = copied
+        ? "Message copied to clipboard. Paste it into your email or messaging app."
+        : "Could not copy automatically. Select the message above and copy it manually.";
+    }
+  });
+</script>
+
+<style>
+  /* Hero */
+  .contact-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .contact-hero h1 {
+    margin-top: 1.35rem;
+    max-width: 16ch;
+    font-size: clamp(2.65rem, 1.65rem + 3.6vw, 5rem);
+  }
+
+  .contact-hero .lead {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+  }
+
+  .contact-status {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-top: 3px solid var(--color-coral);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-status__tag {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .contact-status__statement {
+    margin-top: 0.9rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.55rem);
+    font-weight: 550;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-status__channels {
+    display: grid;
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .contact-status__channels li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8125rem;
+  }
+
+  .contact-status__channels span {
+    color: var(--color-muted-light);
+  }
+
+  .contact-status__channels strong {
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .is-ready {
+    color: var(--color-teal-bright);
+  }
+
+  .is-pending {
+    color: var(--color-coral-light);
+  }
+
+  /* Main grid */
+  .contact-main__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .form-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: clamp(1.6rem, 3.6vw, 2.75rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-teal);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .notice {
+    padding: 0.95rem 1.15rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .notice strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .notice p {
+    color: var(--color-navy);
+  }
+
+  .notice--coral {
+    background: var(--color-coral-tint);
+    border-left: 3px solid var(--color-coral);
+  }
+
+  .notice--neutral {
+    background: var(--color-neutral);
+    border-left: 3px solid var(--color-teal);
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    background: var(--color-neutral-strong);
+    border-radius: 2px;
+    font-size: 0.85em;
+  }
+
+  .form-panel h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.35rem);
+  }
+
+  .form-panel__intro {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .field label,
+  .prepared__label {
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  .field label span[aria-hidden="true"] {
+    color: var(--color-coral-ink);
+  }
+
+  .field__optional {
+    color: var(--color-muted);
+    font-weight: 450;
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .prepared__text {
+    width: 100%;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 8.5rem;
+  }
+
+  .field input:focus-visible,
+  .field select:focus-visible,
+  .field textarea:focus-visible,
+  .prepared__text:focus-visible {
+    outline: 2px solid var(--color-teal-ink);
+    outline-offset: 1px;
+    border-color: var(--color-teal-ink);
+  }
+
+  .field [aria-invalid="true"] {
+    border-color: var(--color-coral-ink);
+  }
+
+  .field__error {
+    color: var(--color-coral-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .field__error--group {
+    margin-top: -0.75rem;
+  }
+
+  .field-hint {
+    margin-top: -0.85rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    padding-top: 0.4rem;
+  }
+
+  .form-actions p {
+    max-width: 20rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  /* Prepared panel */
+  .prepared {
+    display: grid;
+    justify-items: start;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
+    background: var(--color-neutral);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-teal);
+    border-radius: var(--radius-xs);
+  }
+
+  .prepared[hidden] {
+    display: none;
+  }
+
+  .prepared h3 {
+    font-size: clamp(1.3rem, 1.05rem + 0.8vw, 1.75rem);
+  }
+
+  .prepared__note {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .prepared__text {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .prepared__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .prepared__actions [hidden] {
+    display: none;
+  }
+
+  .prepared__status {
+    color: var(--color-teal-ink);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.55;
+  }
+
+  .prepared__footnote {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  /* Handoff panel */
+  .handoff-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-radius: var(--radius-xs);
+  }
+
+  .handoff-panel__kicker {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .handoff-panel h2 {
+    max-width: 16ch;
+    font-size: clamp(1.55rem, 1.2rem + 1.1vw, 2.15rem);
+    line-height: 1.2;
+  }
+
+  .handoff-steps {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .handoff-steps li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .handoff-steps li > span {
+    color: var(--color-teal-bright);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .handoff-steps h3 {
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+
+  .handoff-steps p {
+    margin-top: 0.35rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .handoff-facts {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .handoff-facts > div {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .handoff-facts dt {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .handoff-facts dd {
+    color: #e2eaed;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .handoff-facts a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .handoff-privacy {
+    color: var(--color-muted-light);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .handoff-privacy a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  @media (max-width: 1024px) {
+    .contact-hero__grid,
+    .contact-main__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

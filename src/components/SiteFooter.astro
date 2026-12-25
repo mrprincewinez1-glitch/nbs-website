@@ -1,0 +1,325 @@
+---
+import ArrowIcon from "./ArrowIcon.astro";
+import Logo from "./Logo.astro";
+import { site } from "../config/site";
+
+const year = new Date().getFullYear();
+const whatsappHref = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`
+  : "";
+const emailHref = site.contact.email ? `mailto:${site.contact.email}` : "";
+const phoneHref = site.contact.phone
+  ? `tel:${site.contact.phone.replace(/[^\d+]/g, "")}`
+  : "";
+---
+
+<footer class="site-footer on-dark">
+  <div class="site-footer__top container">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href="/" aria-label={`${site.name} — home`}>
+        <Logo
+          widths={[240, 420, 560]}
+          sizes="(max-width: 600px) 190px, 220px"
+          loading="lazy"
+        />
+      </a>
+      <p class="site-footer__motto">{site.motto}</p>
+      <p class="site-footer__description">{site.footer.description}</p>
+      <p class="site-footer__coverage">{site.contact.coverage}</p>
+    </div>
+
+    {
+      site.footer.columns.map((column) => (
+        <nav class="site-footer__col" aria-label={`Footer — ${column.title}`}>
+          <h2 class="site-footer__heading">{column.title}</h2>
+          <ul class="site-footer__links">
+            {column.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+
+    <div class="site-footer__col site-footer__col--contact">
+      <h2 class="site-footer__heading">Contact</h2>
+      <p class="site-footer__contact-copy">
+        Tell us what your organisation is working towards. We will start with the problem, not a
+        predetermined product.
+      </p>
+
+      {
+        (emailHref || phoneHref || whatsappHref) && (
+          <ul class="site-footer__channels">
+            {whatsappHref && (
+              <li>
+                <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
+                  WhatsApp
+                </a>
+              </li>
+            )}
+            {emailHref && (
+              <li>
+                <a href={emailHref}>{site.contact.email}</a>
+              </li>
+            )}
+            {phoneHref && (
+              <li>
+                <a href={phoneHref}>{site.contact.phone}</a>
+              </li>
+            )}
+          </ul>
+        )
+      }
+
+      <a class="text-link text-link--teal site-footer__cta" href="/contact">
+        Book a free consultation
+        <ArrowIcon />
+      </a>
+
+      {
+        site.socials.length > 0 && (
+          <ul class="site-footer__socials" aria-label="Social channels">
+            {site.socials.map((social) => (
+              <li>
+                <a href={social.href} rel="noopener noreferrer" target="_blank">
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="site-footer__bottom container">
+    <p>© {year} {site.name}. All rights reserved.</p>
+    <ul class="site-footer__legal" aria-label="Legal">
+      {
+        site.footer.legalLinks.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--color-navy-deep);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-teal) 0 33.333%,
+      var(--color-blue) 33.333% 66.666%,
+      var(--color-coral) 66.666% 100%
+    );
+  }
+
+  .site-footer__top {
+    display: grid;
+    grid-template-columns: minmax(17rem, 1.55fr) repeat(2, minmax(8rem, 0.65fr)) minmax(14rem, 1.1fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+  }
+
+  .site-footer__logo {
+    display: inline-block;
+    padding: 0.8rem 1rem;
+    background: var(--color-white);
+    border-radius: var(--radius-xs);
+    line-height: 0;
+  }
+
+  .site-footer__logo :global(.brand-logo) {
+    width: 13.5rem;
+    height: auto;
+  }
+
+  .site-footer__motto {
+    margin-top: 0.35rem;
+    color: var(--color-teal-bright);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+
+  .site-footer__description {
+    max-width: 28rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  .site-footer__coverage {
+    color: var(--color-muted-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .site-footer__heading {
+    margin-bottom: 1.15rem;
+    color: var(--color-white);
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .site-footer__links {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .site-footer__links a {
+    display: inline-block;
+    padding-block: 0.32rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .site-footer__links a:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .site-footer__contact-copy {
+    margin-bottom: 1.1rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .site-footer__channels {
+    display: grid;
+    gap: 0.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .site-footer__channels a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--color-white);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__channels a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .site-footer__cta {
+    margin-top: 0.15rem;
+  }
+
+  .site-footer__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1.1rem;
+  }
+
+  .site-footer__socials a {
+    color: var(--color-muted-on-dark);
+    font-size: 0.8125rem;
+  }
+
+  .site-footer__socials a:hover {
+    color: var(--color-white);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-muted-light);
+    font-size: 0.75rem;
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .site-footer__legal a {
+    color: var(--color-muted-on-dark);
+  }
+
+  .site-footer__legal a:hover {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  @media (max-width: 1000px) {
+    .site-footer__top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-column: 1 / -1;
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .site-footer__top {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+
+    .site-footer__brand {
+      grid-column: auto;
+    }
+
+    .site-footer__links a {
+      display: block;
+      min-height: 2.5rem;
+      padding-block: 0.45rem;
+    }
+
+    .site-footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/inter";
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { site } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
+}
+
+const {
+  title = site.seo.defaultTitle,
+  description = site.description,
+  ogImage = site.seo.ogImage,
+  ogType = "website",
+  noindex = false,
+  schema,
+  bodyClass = "",
+} = Astro.props;
+
+const siteOrigin = Astro.site ?? new URL(site.websiteUrl);
+const cleanPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonical = new URL(cleanPath, siteOrigin).href;
+const ogImageUrl = new URL(ogImage, siteOrigin).href;
+
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const serialiseSchema = (value: Record<string, unknown>): string =>
+  JSON.stringify(value).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+      )
+    }
+
+    <meta name="theme-color" content={site.brand.colours.navy} />
+    <meta name="color-scheme" content="light" />
+    <meta name="author" content={site.name} />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {site.seo.twitterHandle && <meta name="twitter:site" content={site.seo.twitterHandle} />}
+
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+
+    {schemas.map((item) => <script type="application/ld+json" set:html={serialiseSchema(item)} />)}
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      // Restrained scroll reveal. Falls back to fully visible content.
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!("IntersectionObserver" in window) || reduceMotion) {
+        items.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -7% 0px", threshold: 0.08 },
+        );
+        items.forEach((item) => observer.observe(item));
+      }
+    </script>
+  </body>
+</html>

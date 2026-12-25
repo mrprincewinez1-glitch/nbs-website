@@ -1,0 +1,435 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SolutionsCTA from "../components/solutions/SolutionsCTA.astro";
+import { getDivision } from "../data/divisions";
+import { industries } from "../data/industries";
+import { site } from "../config/site";
+
+const title = "Industries | NewWorld Business Solutions";
+const description =
+  "Where NBS capabilities may apply across insurance, telecommunications, retail, professional services, education, hospitality, logistics, real estate and growing SMEs.";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const industriesUrl = new URL("/industries", origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Industries",
+    url: industriesUrl,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: industries.length,
+      itemListElement: industries.map((industry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: industry.name,
+        url: new URL(`/industries#${industry.id}`, origin).href,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Industries", item: industriesUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="industries-hero section" aria-labelledby="industries-title">
+    <div class="container industries-hero__grid">
+      <div class="reveal">
+        <p class="eyebrow">Industries</p>
+        <h1 id="industries-title">Sector context shapes the solution.</h1>
+        <p class="lead">
+          The same capability looks different in every sector. We start by understanding the
+          operating reality: customers, documents, hand-offs and constraints. Then we apply the right
+          combination of NBS disciplines.
+        </p>
+      </div>
+      <aside class="sector-nav reveal" style="--reveal-delay: 90ms" aria-label="Sectors on this page">
+        <span class="sector-nav__title">Sectors covered</span>
+        <ol>
+          {
+            industries.map((industry, index) => (
+              <li>
+                <a href={`#${industry.id}`}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  {industry.name}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sector dossiers -->
+  <section class="sector-list section section--neutral" aria-labelledby="sector-list-title">
+    <div class="container">
+      <div class="sector-list__head reveal">
+        <h2 id="sector-list-title">Operating context and possible applications</h2>
+        <p>
+          Each entry describes a common operational challenge, where NBS capabilities may help, and
+          which divisions would typically be involved.
+        </p>
+      </div>
+
+      {
+        site.demoMode && (
+          <p class="sector-disclaimer reveal">
+            Illustrative sector guidance: these examples describe where NBS capabilities could
+            apply. They are not claims of prior client engagements or sector-specific credentials.
+          </p>
+        )
+      }
+
+      <ol class="sector-entries">
+        {
+          industries.map((industry, index) => (
+            <li class="sector-entry reveal" id={industry.id} style={`--reveal-delay: ${(index % 3) * 55}ms`}>
+              <div class="sector-entry__head">
+                <span class="sector-entry__number" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{industry.name}</h3>
+                  <p class="sector-entry__challenge">{industry.challenge}</p>
+                </div>
+              </div>
+
+              <div class="sector-entry__grid">
+                <div>
+                  <span class="sector-entry__label">Operating context</span>
+                  <p>{industry.detail}</p>
+                </div>
+                <div>
+                  <span class="sector-entry__label">Where capabilities may apply</span>
+                  <ul class="sector-entry__solutions">
+                    {industry.possibleSolutions.map((solution) => <li>{solution}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <span class="sector-entry__label">Relevant divisions</span>
+                  <div class="sector-entry__tags">
+                    {industry.divisions.map((id) => {
+                      const division = getDivision(id);
+                      return (
+                        <a class={`division-chip division-chip--${division.accent}`} href={division.slug}>
+                          <span aria-hidden="true" />
+                          {division.shortName}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <SolutionsCTA
+    eyebrow="Free 30-minute discovery call"
+    title="Tell us about your operating reality."
+    copy="Request a free 30-minute discovery call. We will look at your customers, workflows and constraints before suggesting which capabilities fit."
+    label="Book a free consultation"
+    note="Sector guidance is illustrative. Every engagement is scoped around your specific business."
+    secondary={{ label: "Explore solutions", href: "/solutions" }}
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .industries-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .industries-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    width: 46%;
+    background-image: var(--pattern-grid-light);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .industries-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .industries-hero h1 {
+    margin-top: 1.4rem;
+    max-width: 15ch;
+    font-size: clamp(2.8rem, 1.65rem + 4vw, 5.35rem);
+  }
+
+  .industries-hero .lead {
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+  }
+
+  .sector-nav {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-teal);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .sector-nav__title {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--color-teal-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .sector-nav ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.25rem;
+  }
+
+  .sector-nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .sector-nav a span {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+  }
+
+  .sector-nav a:hover {
+    color: var(--color-blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Sector list */
+  .sector-list__head {
+    display: grid;
+    gap: 0.8rem;
+    max-width: 48rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .sector-list__head h2 {
+    font-size: clamp(1.85rem, 1.25rem + 2vw, 2.9rem);
+  }
+
+  .sector-list__head p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .sector-disclaimer {
+    max-width: 54rem;
+    margin-bottom: 2rem;
+    padding: 0.9rem 1.15rem;
+    background: var(--color-coral-tint);
+    border-left: 3px solid var(--color-coral);
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .sector-entries {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .sector-entry {
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .sector-entry__head {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .sector-entry__number {
+    color: var(--color-teal-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  .sector-entry h3 {
+    font-size: clamp(1.65rem, 1.25rem + 1.4vw, 2.4rem);
+  }
+
+  .sector-entry__challenge {
+    max-width: 48rem;
+    margin-top: 0.45rem;
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+    font-weight: 550;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+
+  .sector-entry__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.75fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: 1.75rem;
+    padding-left: 4.5rem;
+  }
+
+  .sector-entry__label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .sector-entry__grid p {
+    color: var(--color-muted);
+    font-size: 0.9125rem;
+    line-height: 1.68;
+  }
+
+  .sector-entry__solutions {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .sector-entry__solutions li {
+    position: relative;
+    padding-left: 0.95rem;
+    color: var(--color-navy);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .sector-entry__solutions li::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--color-coral);
+  }
+
+  .sector-entry__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .division-chip {
+    --chip-color: var(--color-teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 2rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .division-chip span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--chip-color);
+  }
+
+  .division-chip--blue {
+    --chip-color: var(--color-blue);
+  }
+
+  .division-chip--coral {
+    --chip-color: var(--color-coral);
+  }
+
+  .division-chip--slate {
+    --chip-color: var(--color-muted);
+  }
+
+  .division-chip:hover {
+    border-color: var(--color-navy);
+    color: var(--color-blue-ink);
+  }
+
+  @media (max-width: 1024px) {
+    .industries-hero__grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .sector-entry__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sector-nav ol {
+      grid-template-columns: 1fr;
+    }
+
+    .sector-entry__head {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sector-entry__number {
+      font-size: 1.6rem;
+    }
+
+    .sector-entry__grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+</style>

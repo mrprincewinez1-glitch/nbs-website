@@ -1,0 +1,382 @@
+---
+// Original NBS system visual: four disciplines connected around one
+// business outcome. Built in SVG so it stays crisp, light and themeable.
+---
+
+<figure class="system-map reveal" aria-labelledby="system-map-caption">
+  <div class="system-map__bar">
+    <span class="system-map__label">NBS / Operating system</span>
+    <span class="system-map__fig">Fig. 01</span>
+  </div>
+
+  <div class="system-map__canvas">
+    <svg
+      viewBox="0 0 620 600"
+      role="img"
+      aria-labelledby="system-map-title system-map-desc"
+      class="system-map__svg"
+    >
+      <title id="system-map-title">The NBS connected business system</title>
+      <desc id="system-map-desc">
+        Business Advisory, Sales and Growth Systems, AI and Digital Engineering, and Learning and
+        Development connected around one central business outcome.
+      </desc>
+
+      <defs>
+        <pattern id="nbs-dot-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#FFFFFF" opacity="0.11" />
+        </pattern>
+      </defs>
+
+      <!-- Field -->
+      <rect width="620" height="600" fill="url(#nbs-dot-grid)" />
+      <g stroke="#FFFFFF" stroke-opacity="0.07" vector-effect="non-scaling-stroke">
+        <line x1="310" y1="34" x2="310" y2="566" />
+        <line x1="34" y1="300" x2="586" y2="300" />
+      </g>
+
+      <!-- Orbit ticks -->
+      <g stroke="#FFFFFF" stroke-opacity="0.22" vector-effect="non-scaling-stroke">
+        <line x1="310" y1="22" x2="310" y2="34" />
+        <line x1="310" y1="566" x2="310" y2="578" />
+        <line x1="32" y1="300" x2="44" y2="300" />
+        <line x1="576" y1="300" x2="588" y2="300" />
+      </g>
+
+      <!-- Orbit rings -->
+      <g fill="none" vector-effect="non-scaling-stroke">
+        <circle cx="310" cy="300" r="246" stroke="#FFFFFF" stroke-opacity="0.12" />
+        <circle cx="310" cy="300" r="170" stroke="#FFFFFF" stroke-opacity="0.15" />
+        <circle cx="310" cy="300" r="98" stroke="#FFFFFF" stroke-opacity="0.22" />
+
+        <!-- Accent arcs -->
+        <circle
+          class="system-map__arc system-map__arc--teal"
+          cx="310"
+          cy="300"
+          r="246"
+          pathLength="100"
+          stroke="#52B8AB"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-dasharray="19 81"
+          transform="rotate(-124 310 300)"
+        />
+        <circle
+          class="system-map__arc system-map__arc--blue"
+          cx="310"
+          cy="300"
+          r="246"
+          pathLength="100"
+          stroke="#7CA3F5"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-dasharray="23 77"
+          transform="rotate(42 310 300)"
+        />
+        <circle
+          class="system-map__arc system-map__arc--coral"
+          cx="310"
+          cy="300"
+          r="170"
+          pathLength="100"
+          stroke="#D06B64"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-dasharray="14 86"
+          transform="rotate(18 310 300)"
+        />
+      </g>
+
+      <!-- Connection paths -->
+      <g fill="none" stroke-width="1.35" stroke-linecap="round" vector-effect="non-scaling-stroke">
+        <path class="system-map__link system-map__link--teal" d="M124 171 Q180 196 239 249" />
+        <path class="system-map__link system-map__link--blue" d="M496 171 Q440 196 381 249" />
+        <path class="system-map__link system-map__link--coral" d="M485 445 Q444 413 382 349" />
+        <path class="system-map__link system-map__link--mint" d="M135 445 Q176 413 238 349" />
+      </g>
+      <g fill="#52B8AB" class="system-map__ports">
+        <circle cx="239" cy="249" r="3.2" />
+      </g>
+      <circle cx="381" cy="249" r="3.2" fill="#7CA3F5" />
+      <circle cx="382" cy="349" r="3.2" fill="#D06B64" />
+      <circle cx="238" cy="349" r="3.2" fill="#7ED5C9" />
+
+      <!-- Core -->
+      <g>
+        <circle cx="310" cy="300" r="86" fill="#0F1B22" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1" />
+        <circle
+          class="system-map__core-ring"
+          cx="310"
+          cy="300"
+          r="74"
+          fill="none"
+          stroke="#52B8AB"
+          stroke-opacity="0.55"
+          stroke-width="1"
+          stroke-dasharray="2 7"
+          stroke-linecap="round"
+        />
+        <text x="310" y="272" text-anchor="middle" class="system-map__core-kicker">FOCUS</text>
+        <text x="310" y="301" text-anchor="middle" class="system-map__core-title">Business</text>
+        <text x="310" y="329" text-anchor="middle" class="system-map__core-title">outcome</text>
+      </g>
+
+      <!-- Node: Business Advisory -->
+      <g class="system-map__node">
+        <circle cx="110" cy="160" r="19" fill="#17262F" stroke="#52B8AB" stroke-opacity="0.7" stroke-width="1.2" />
+        <circle cx="110" cy="160" r="7" fill="#52B8AB" />
+        <text x="46" y="106" class="system-map__node-kicker" fill="#7ED5C9">01 · BUSINESS ADVISORY</text>
+        <text x="46" y="129" class="system-map__node-title">Clarity &amp; priorities</text>
+      </g>
+
+      <!-- Node: Sales & Growth Systems -->
+      <g class="system-map__node">
+        <circle cx="510" cy="160" r="19" fill="#17262F" stroke="#7CA3F5" stroke-opacity="0.7" stroke-width="1.2" />
+        <circle cx="510" cy="160" r="7" fill="#7CA3F5" />
+        <text x="574" y="106" text-anchor="end" class="system-map__node-kicker" fill="#A9C4F7">
+          02 · SALES &amp; GROWTH
+        </text>
+        <text x="574" y="129" text-anchor="end" class="system-map__node-title">Acquisition systems</text>
+      </g>
+
+      <!-- Node: AI & Digital Engineering -->
+      <g class="system-map__node">
+        <circle cx="498" cy="458" r="19" fill="#17262F" stroke="#D06B64" stroke-opacity="0.8" stroke-width="1.2" />
+        <circle cx="498" cy="458" r="7" fill="#D06B64" />
+        <text x="574" y="496" text-anchor="end" class="system-map__node-kicker" fill="#F2B4AF">
+          03 · AI &amp; DIGITAL
+        </text>
+        <text x="574" y="519" text-anchor="end" class="system-map__node-title">Intelligent systems</text>
+      </g>
+
+      <!-- Node: Learning & Development -->
+      <g class="system-map__node">
+        <circle cx="122" cy="458" r="19" fill="#17262F" stroke="#7ED5C9" stroke-opacity="0.7" stroke-width="1.2" />
+        <circle cx="122" cy="458" r="7" fill="#7ED5C9" />
+        <text x="46" y="496" class="system-map__node-kicker" fill="#7ED5C9">04 · LEARNING</text>
+        <text x="46" y="519" class="system-map__node-title">People &amp; capability</text>
+      </g>
+
+      <!-- Footer rule inside canvas -->
+      <line x1="46" y1="558" x2="574" y2="558" stroke="#FFFFFF" stroke-opacity="0.12" />
+      <text x="46" y="581" class="system-map__foot">ONE BUSINESS VIEW</text>
+      <text x="574" y="581" text-anchor="end" class="system-map__foot">CONNECTED BY DESIGN</text>
+    </svg>
+  </div>
+
+  <figcaption id="system-map-caption" class="system-map__caption">
+    <span>How NBS connects the work</span>
+    <span>Strategy, sales, AI and people around one outcome.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .system-map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 35rem;
+    margin: 0 0 0 auto;
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-radius: var(--radius-xs);
+    box-shadow: 0 32px 70px rgba(15, 27, 34, 0.22);
+    overflow: hidden;
+  }
+
+  .system-map::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-teal) 0 38%,
+      var(--color-blue) 38% 72%,
+      var(--color-coral) 72% 100%
+    );
+  }
+
+  .system-map__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.5rem 0.35rem;
+    color: var(--color-muted-light);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .system-map__fig {
+    color: var(--color-white);
+  }
+
+  .system-map__canvas {
+    padding: 0 0.65rem;
+  }
+
+  .system-map__svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .system-map__svg text {
+    font-family: var(--font-body);
+  }
+
+  .system-map__core-kicker {
+    fill: var(--color-teal);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+  }
+
+  .system-map__core-title {
+    fill: var(--color-white);
+    font-family: var(--font-heading) !important;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.6px;
+  }
+
+  .system-map__node-kicker {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.35px;
+  }
+
+  .system-map__node-title {
+    fill: var(--color-white);
+    font-family: var(--font-heading) !important;
+    font-size: 14px;
+    font-weight: 550;
+    letter-spacing: -0.25px;
+  }
+
+  .system-map__foot {
+    fill: #a9bcc4;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+  }
+
+  .system-map__link {
+    stroke-dasharray: 3 5;
+    stroke-linecap: round;
+  }
+
+  .system-map__link--teal {
+    stroke: #52b8ab;
+  }
+
+  .system-map__link--blue {
+    stroke: #7ca3f5;
+  }
+
+  .system-map__link--coral {
+    stroke: #d06b64;
+  }
+
+  .system-map__link--mint {
+    stroke: #7ed5c9;
+  }
+
+  .system-map__caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 0.95rem 1.5rem 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-muted-on-dark);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  .system-map__caption span:first-child {
+    flex: none;
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .system-map__arc {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .system-map__link {
+      animation: map-flow 16s linear infinite;
+    }
+
+    @keyframes map-flow {
+      to {
+        stroke-dashoffset: -160;
+      }
+    }
+
+    .system-map__node,
+    .system-map__ports {
+      animation: map-breathe 5.5s ease-in-out infinite;
+    }
+
+    @keyframes map-breathe {
+      0%,
+      100% {
+        opacity: 0.86;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (max-width: 520px) {
+    .system-map__bar {
+      padding-inline: 1.1rem;
+    }
+
+    .system-map__canvas {
+      padding-inline: 0.15rem;
+    }
+
+    .system-map__caption {
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-inline: 1.1rem;
+    }
+
+    /* The SVG scales down with its container, so enlarge its labels on small
+       screens to keep the four disciplines readable without changing layout. */
+    .system-map__core-kicker {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .system-map__core-title {
+      font-size: 27px;
+    }
+
+    .system-map__node-kicker {
+      font-size: 12px;
+      letter-spacing: 0.9px;
+    }
+
+    .system-map__node-title {
+      font-size: 20px;
+      letter-spacing: -0.3px;
+    }
+
+    .system-map__foot {
+      font-size: 9.5px;
+      letter-spacing: 1px;
+    }
+  }
+</style>

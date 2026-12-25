@@ -1,0 +1,103 @@
+/* ==========================================================================
+   NBS design tokens
+   Official palette is preserved. Extra ink/tint shades are accessible
+   variations for small text, borders and surfaces.
+   ========================================================================== */
+
+:root {
+  /* Official brand colours */
+  --color-navy: #17262f;
+  --color-teal: #52b8ab;
+  --color-blue: #2757b0;
+  --color-coral: #d06b64;
+  --color-white: #ffffff;
+  --color-neutral: #f5f8f8;
+  --color-muted: #5c6d76;
+
+  /* Accessible supporting shades */
+  --color-navy-deep: #0f1b22;
+  --color-navy-soft: #1e333e;
+  --color-navy-raised: #243c48;
+  --color-teal-bright: #7ed5c9;
+  --color-teal-ink: #146b62;
+  --color-teal-tint: #e8f5f2;
+  --color-blue-ink: #1d438a;
+  --color-blue-deep: #16356f;
+  --color-blue-light: #7ca3f5;
+  --color-blue-tint: #eaf0fb;
+  --color-coral-ink: #a84640;
+  --color-coral-light: #f2b4af;
+  --color-coral-tint: #fbeceb;
+  --color-neutral-strong: #e9efef;
+  --color-border: #d6e0e0;
+  --color-border-strong: #b8c7c9;
+  --color-muted-light: #a9bcc4;
+  --color-muted-on-dark: #c6d2d8;
+
+  /* Surface + text roles (light default) */
+  --surface: var(--color-white);
+  --surface-subtle: var(--color-neutral);
+  --text: var(--color-navy);
+  --text-muted: var(--color-muted);
+  --border: var(--color-border);
+  --focus-color: var(--color-blue);
+
+  /* Typography */
+  --font-heading: "Manrope Variable", "Manrope", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.125rem, 0.95rem + 0.45vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.6rem, 1.25rem + 1.1vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  --text-h2: clamp(2.25rem, 1.55rem + 2.6vw, 4.25rem);
+  --text-h1: clamp(3.05rem, 1.55rem + 5vw, 6rem);
+  --text-display: clamp(3.4rem, 1.2rem + 7vw, 7.25rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.22;
+  --leading-body: 1.68;
+  --tracking-tight: -0.035em;
+  --tracking-wide: 0.14em;
+
+  /* Layout */
+  --container: 82rem;
+  --container-narrow: 68rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-y: clamp(5rem, 8.5vw, 9.5rem);
+  --section-y-compact: clamp(3.5rem, 6vw, 6.5rem);
+  --header-height: 5.5rem;
+
+  /* Shape + depth */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 2px rgba(23, 38, 47, 0.06), 0 8px 24px rgba(23, 38, 47, 0.04);
+  --shadow-md: 0 18px 50px rgba(15, 27, 34, 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 700ms;
+
+  /* Decorative */
+  --pattern-grid-light: linear-gradient(to right, rgba(23, 38, 47, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 38, 47, 0.055) 1px, transparent 1px);
+  --pattern-grid-dark: linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+}
+
+/* Contextual theme: any dark section can set these roles. */
+.on-dark,
+.section--dark {
+  --focus-color: var(--color-teal-bright);
+  --text: var(--color-white);
+  --text-muted: var(--color-muted-on-dark);
+  --border: rgba(255, 255, 255, 0.16);
+}

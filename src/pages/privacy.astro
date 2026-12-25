@@ -1,0 +1,302 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArrowIcon from "../components/ArrowIcon.astro";
+import { site } from "../config/site";
+
+const title = "Privacy Information (Draft) | NewWorld Business Solutions";
+const description =
+  "Draft privacy notice template for NewWorld Business Solutions. Pending verified legal and business details; excluded from search indexing and the sitemap.";
+
+const placeholderFields = [
+  { label: "Legal entity name", value: "[to be confirmed]" },
+  { label: "Company registration number", value: "[to be confirmed]" },
+  { label: "Registered address", value: "[to be confirmed]" },
+  { label: "Data controller contact", value: "[to be confirmed — real email or postal address]" },
+  { label: "Hosting provider and hosting location", value: "[to be confirmed]" },
+  { label: "Applicable jurisdiction and supervisory authority", value: "[to be confirmed]" },
+];
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="privacy-hero section section--compact section--neutral" aria-labelledby="privacy-title">
+    <div class="container container--narrow">
+      <p class="eyebrow">Privacy · Draft</p>
+      <h1 id="privacy-title">Privacy information</h1>
+      <p class="lead">
+        A structured draft notice for {site.name}. It is not yet a final privacy policy: legal
+        entity details, contact channels, hosting arrangements and retention terms must be verified
+        and inserted before publication.
+      </p>
+      <div class="draft-banner" role="note">
+        <strong>Draft — not for publication.</strong>
+        <p>
+          This page is marked <code>noindex, nofollow</code> and excluded from the sitemap. Fields
+          marked <code>[to be confirmed]</code> are intentionally blank rather than invented.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy-body section" aria-labelledby="privacy-content-title">
+    <div class="container privacy-body__grid">
+      <nav class="privacy-toc" aria-label="Sections in this notice">
+        <p class="privacy-toc__title">Sections</p>
+        <ol>
+          <li><a href="#controller">01 · Who we are</a></li>
+          <li><a href="#current-site">02 · What this website does now</a></li>
+          <li><a href="#direct-contact">03 · When you contact us directly</a></li>
+          <li><a href="#enquiry-form">04 · Future enquiry form</a></li>
+          <li><a href="#cookies">05 · Cookies and third parties</a></li>
+          <li><a href="#retention-rights">06 · Retention, rights and contact</a></li>
+          <li><a href="#changes">07 · Changes to this notice</a></li>
+        </ol>
+      </nav>
+
+      <div class="privacy-prose">
+        <section id="controller" aria-labelledby="controller-title">
+          <h2 id="controller-title">01 · Who we are</h2>
+          <p>
+            This website is operated by {site.name} ({site.abbreviation}), based in
+            {site.contact.location} and working across {site.contact.coverage}. The legal details
+            below must be completed and verified by the business before this notice is finalised.
+          </p>
+          <dl class="tbd-list">
+            {
+              placeholderFields.map((field) => (
+                <div>
+                  <dt>{field.label}</dt>
+                  <dd>{field.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section id="current-site" aria-labelledby="current-site-title">
+          <h2 id="current-site-title">02 · What this website does now</h2>
+          <p>
+            This site is a static brochure. It does not currently include an enquiry form, user
+            accounts, analytics, advertising trackers or embedded third-party services. Browsing
+            the pages does not submit personal information to {site.abbreviation} through the
+            website itself.
+          </p>
+          <p>
+            Like most websites, the hosting infrastructure may record standard technical request
+            information such as IP address, browser type, requested page and timestamp in server
+            logs. The hosting provider, log retention period and whether logs are used for security
+            or analytics are <code>[to be confirmed]</code>.
+          </p>
+        </section>
+
+        <section id="direct-contact" aria-labelledby="direct-contact-title">
+          <h2 id="direct-contact-title">03 · When you contact us directly</h2>
+          <p>
+            Once real contact channels are published on this website, any email, phone call or
+            message you send will reach {site.abbreviation} through that channel. We would use the
+            information you provide only to understand and respond to your enquiry, and to manage
+            the resulting business relationship.
+          </p>
+          <p>
+            The following must be confirmed before direct contact channels are published: lawful
+            basis for processing, who within the organisation can access enquiries, whether
+            enquiries are shared with any service providers, how long they are retained, and
+            whether any information is transferred outside Ghana.
+          </p>
+        </section>
+
+        <section id="enquiry-form" aria-labelledby="enquiry-form-title">
+          <h2 id="enquiry-form-title">04 · Future enquiry form</h2>
+          <p>
+            An enquiry form is planned for a later build stage. Before it goes live, this notice
+            must state exactly which fields the form collects, whether submissions are delivered by
+            email or another channel, what happens to the data after delivery, and what fallback
+            exists if delivery fails. The form will not claim a message was sent unless it was.
+          </p>
+        </section>
+
+        <section id="cookies" aria-labelledby="cookies-title">
+          <h2 id="cookies-title">05 · Cookies and third parties</h2>
+          <p>
+            The site currently sets no cookies and loads no third-party analytics, advertising or
+            social embeds. Fonts are self-hosted. If cookies or third-party tools are introduced
+            later, this section must list their purpose, provider and duration before they are
+            enabled.
+          </p>
+        </section>
+
+        <section id="retention-rights" aria-labelledby="retention-rights-title">
+          <h2 id="retention-rights-title">06 · Retention, rights and contact</h2>
+          <p>
+            Retention periods, security measures and the rights available to individuals under
+            applicable law depend on the confirmed jurisdiction, hosting and contact arrangements.
+            These terms, and the method for submitting a privacy request, are
+            <code>[to be confirmed]</code> with qualified legal review.
+          </p>
+        </section>
+
+        <section id="changes" aria-labelledby="changes-title">
+          <h2 id="changes-title">07 · Changes to this notice</h2>
+          <p>
+            When this notice is finalised, the date of the last review and how changes will be
+            communicated should be recorded here.
+          </p>
+        </section>
+
+        <div class="privacy-foot">
+          <a class="text-link" href="/">
+            Back to homepage
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-hero .lead {
+    max-width: 46rem;
+    margin-top: 1.35rem;
+    color: var(--color-muted);
+  }
+
+  .draft-banner {
+    max-width: 46rem;
+    margin-top: 1.75rem;
+    padding: 1.1rem 1.35rem;
+    background: var(--color-coral-tint);
+    border-left: 3px solid var(--color-coral);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .draft-banner p {
+    margin-top: 0.4rem;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    background: var(--color-neutral-strong);
+    border-radius: 2px;
+    font-size: 0.85em;
+  }
+
+  .privacy-body__grid {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 46rem);
+    gap: clamp(2rem, 6vw, 6rem);
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  .privacy-toc {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-navy);
+  }
+
+  .privacy-toc__title {
+    margin-bottom: 0.8rem;
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .privacy-toc ol {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .privacy-toc a {
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .privacy-toc a:hover {
+    color: var(--color-blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .privacy-prose {
+    min-width: 0;
+  }
+
+  .privacy-prose section {
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .privacy-prose section:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .privacy-prose h2 {
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
+  }
+
+  .privacy-prose p {
+    margin-top: 0.9rem;
+    color: #2f424c;
+    font-size: 0.95rem;
+    line-height: 1.72;
+  }
+
+  .tbd-list {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .tbd-list > div {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.75rem 1.5rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tbd-list dt {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .tbd-list dd {
+    color: var(--color-coral-ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .privacy-foot {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  @media (max-width: 900px) {
+    .privacy-body__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-toc {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .tbd-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import HomePosition from "../components/home/HomePosition.astro";
+import HomeDivisions from "../components/home/HomeDivisions.astro";
+import HomeMethod from "../components/home/HomeMethod.astro";
+import HomeAI from "../components/home/HomeAI.astro";
+import HomeIndustries from "../components/home/HomeIndustries.astro";
+import HomeScenarios from "../components/home/HomeScenarios.astro";
+import HomeLearning from "../components/home/HomeLearning.astro";
+import HomeInsights from "../components/home/HomeInsights.astro";
+import HomeCTA from "../components/home/HomeCTA.astro";
+import { site } from "../config/site";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const organisationId = new URL("/#organisation", origin).href;
+const websiteId = new URL("/#website", origin).href;
+const logoUrl = new URL("/nbs-logo.png", origin).href;
+
+const organisationSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": organisationId,
+  name: site.name,
+  alternateName: site.abbreviation,
+  url: origin.href,
+  logo: {
+    "@type": "ImageObject",
+    url: logoUrl,
+  },
+  image: logoUrl,
+  description: site.description,
+  slogan: site.tagline,
+  areaServed: {
+    "@type": "Country",
+    name: "Ghana",
+  },
+  knowsAbout: [
+    "Business consulting",
+    "Sales systems",
+    "Artificial intelligence",
+    "Workflow automation",
+    "Digital transformation",
+    "Workforce training",
+  ],
+};
+
+const websiteSchema: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: origin.href,
+  name: site.name,
+  description: site.description,
+  inLanguage: "en-GB",
+  publisher: { "@id": organisationId },
+};
+---
+
+<BaseLayout
+  title={site.seo.defaultTitle}
+  description={site.description}
+  schema={[organisationSchema, websiteSchema]}
+>
+  <HomeHero />
+  <HomePosition />
+  <HomeDivisions />
+  <HomeMethod />
+  <HomeAI />
+  <HomeIndustries />
+  <HomeScenarios />
+  <HomeLearning />
+  <HomeInsights />
+  <HomeCTA />
+</BaseLayout>

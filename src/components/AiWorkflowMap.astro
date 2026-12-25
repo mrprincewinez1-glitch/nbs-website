@@ -1,0 +1,366 @@
+---
+// Illustrative AI operating-loop diagram. Deliberately shows human oversight
+// before consequential actions instead of presenting AI as autonomous.
+---
+
+<figure class="ai-map reveal" aria-labelledby="ai-map-caption">
+  <div class="ai-map__bar">
+    <span>NBS / Applied AI architecture</span>
+    <span class="ai-map__fig">Fig. 02</span>
+  </div>
+
+  <div class="ai-map__canvas">
+    <div class="flow-step">
+      <div class="flow-label">
+        <span class="flow-label__num">01</span>
+        <span class="flow-label__name">Signals</span>
+      </div>
+      <ul class="flow-chips" aria-label="Example inputs">
+        <li>Customer enquiry</li>
+        <li>Document</li>
+        <li>CRM record</li>
+        <li>Internal request</li>
+      </ul>
+    </div>
+
+    <div class="flow-connector" aria-hidden="true"><span></span></div>
+
+    <div class="flow-core">
+      <div class="flow-label flow-label--dark">
+        <span class="flow-label__num">02</span>
+        <span class="flow-label__name">Intelligence layer</span>
+        <em>Agents + rules</em>
+      </div>
+      <div class="flow-core__grid">
+        <div>
+          <span>Understand</span>
+          <small>Read context &amp; intent</small>
+        </div>
+        <div>
+          <span>Extract</span>
+          <small>Pull reliable data</small>
+        </div>
+        <div>
+          <span>Decide</span>
+          <small>Route &amp; prioritise</small>
+        </div>
+        <div>
+          <span>Draft</span>
+          <small>Prepare next action</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-connector flow-connector--split" aria-hidden="true"><span></span></div>
+
+    <div class="flow-split">
+      <div class="flow-box flow-box--human">
+        <div class="flow-label flow-label--dark">
+          <span class="flow-label__num">03</span>
+          <span class="flow-label__name">Human oversight</span>
+        </div>
+        <p>
+          <strong>Approve, correct or escalate</strong> before consequential actions reach a customer
+          or core system.
+        </p>
+        <div class="flow-gate"><span>Approval gate</span><span aria-hidden="true">→</span></div>
+      </div>
+
+      <div class="flow-box flow-box--action">
+        <div class="flow-label flow-label--dark">
+          <span class="flow-label__num">04</span>
+          <span class="flow-label__name">Action</span>
+        </div>
+        <ul class="flow-outputs">
+          <li>Draft response</li>
+          <li>CRM updated</li>
+          <li>Task routed</li>
+          <li>Exception flagged</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flow-loop">
+      <span class="flow-label__num">05</span>
+      <strong>Review &amp; improve</strong>
+      <span>Logs · quality checks · feedback into the workflow</span>
+    </div>
+  </div>
+
+  <figcaption id="ai-map-caption" class="ai-map__caption">
+    Illustrative architecture. Every solution is scoped to the workflow and risk involved.
+  </figcaption>
+</figure>
+
+<style>
+  .ai-map {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    box-shadow: 0 28px 64px rgba(15, 27, 34, 0.18);
+  }
+
+  .ai-map__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-muted-light);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .ai-map__fig {
+    color: var(--color-white);
+  }
+
+  .ai-map__canvas {
+    display: grid;
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+  }
+
+  .flow-label {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .flow-label__num {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .flow-label__name {
+    color: var(--color-white);
+  }
+
+  .flow-label em {
+    margin-left: auto;
+    color: var(--color-muted-light);
+    font-size: 0.625rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+
+  .flow-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .flow-chips li {
+    padding: 0.48rem 0.7rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.035);
+    color: #dbe5e9;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .flow-connector {
+    display: flex;
+    justify-content: center;
+    height: 1.7rem;
+  }
+
+  .flow-connector span {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(82, 184, 171, 0.2), rgba(82, 184, 171, 0.85));
+  }
+
+  .flow-connector span::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 1px solid var(--color-teal);
+    border-bottom: 1px solid var(--color-teal);
+    transform: translate(-50%, 0) rotate(45deg);
+  }
+
+  .flow-core {
+    padding: 1rem 1.05rem 1.1rem;
+    background: var(--color-navy-soft);
+    border: 1px solid rgba(82, 184, 171, 0.45);
+    border-left: 3px solid var(--color-teal);
+    border-radius: var(--radius-xs);
+  }
+
+  .flow-core__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .flow-core__grid > div {
+    display: grid;
+    gap: 0.22rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .flow-core__grid span {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--color-white);
+  }
+
+  .flow-core__grid small {
+    color: var(--color-muted-light);
+    font-size: 0.6875rem;
+    line-height: 1.45;
+  }
+
+  .flow-split {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .flow-box {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1rem 1.05rem 1.05rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .flow-box--human {
+    border-color: rgba(208, 107, 100, 0.72);
+    background: rgba(208, 107, 100, 0.09);
+  }
+
+  .flow-box--action {
+    border-color: rgba(82, 184, 171, 0.5);
+  }
+
+  .flow-box p {
+    color: #dbe5e9;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .flow-box p strong {
+    color: var(--color-white);
+    font-weight: 600;
+  }
+
+  .flow-gate {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-coral-light);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .flow-gate span:last-child {
+    color: var(--color-coral-light);
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .flow-outputs {
+    display: grid;
+    gap: 0.42rem;
+  }
+
+  .flow-outputs li {
+    position: relative;
+    padding-left: 1rem;
+    color: #dbe5e9;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .flow-outputs li::before {
+    content: "";
+    position: absolute;
+    top: 0.52em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--color-teal);
+    border-radius: 50%;
+  }
+
+  .flow-loop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+    margin-top: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--color-muted-light);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+  }
+
+  .flow-loop strong {
+    color: var(--color-white);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .ai-map__caption {
+    padding: 0.85rem 1.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--color-muted-light);
+    font-size: 0.6875rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 560px) {
+    .flow-core__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .flow-split {
+      grid-template-columns: 1fr;
+    }
+
+    .flow-label em {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+</style>

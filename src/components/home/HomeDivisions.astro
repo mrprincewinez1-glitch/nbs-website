@@ -1,0 +1,295 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import { divisions } from "../../data/divisions";
+---
+
+<section class="divisions section section--dark on-dark" id="solutions" aria-labelledby="solutions-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__title reveal">
+        <p class="eyebrow">What we do</p>
+        <h2 id="solutions-title">Four disciplines.<br />One connected business.</h2>
+      </div>
+      <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+        <p>
+          We do not begin with a product to sell. We begin with how your business works, then bring
+          the right mix of strategy, sales, technology and people development to the problem.
+        </p>
+        <a class="text-link text-link--teal" href="/solutions">
+          Explore all solutions
+          <ArrowIcon />
+        </a>
+      </div>
+    </div>
+
+    <ol class="division-list">
+      {
+        divisions.map((division, index) => (
+          <li
+            class={`division-row division-row--${division.accent} reveal`}
+            style={`--reveal-delay: ${index * 70}ms`}
+          >
+            <span class="division-row__number" aria-hidden="true">
+              {division.number}
+            </span>
+
+            <div class="division-row__content">
+              <div class="division-row__head">
+                <div class="division-row__title">
+                  <h3>
+                    <a href={division.slug}>{division.name}</a>
+                  </h3>
+                  <p class="division-row__tagline">{division.tagline}</p>
+                </div>
+                <p class="division-row__summary">{division.summary}</p>
+              </div>
+
+              <div class="division-row__details">
+                <div>
+                  <span class="division-row__label">Problems addressed</span>
+                  <p>{division.problems.join(" · ")}</p>
+                </div>
+                <div>
+                  <span class="division-row__label">Relevant capabilities</span>
+                  <p>{division.capabilities.slice(0, 5).join(" · ")}</p>
+                </div>
+              </div>
+            </div>
+
+            <a
+              class="division-row__link"
+              href={division.slug}
+              aria-label={`Explore ${division.name}`}
+            >
+              <ArrowIcon size={20} direction="up-right" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="divisions__note reveal">
+      Not sure where your challenge fits?{" "}
+      <a href="/contact">Start with a conversation</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .divisions {
+    overflow: hidden;
+  }
+
+  .divisions::before {
+    content: "";
+    position: absolute;
+    top: -9rem;
+    right: -7rem;
+    width: 28rem;
+    height: 28rem;
+    border: 1px solid rgba(82, 184, 171, 0.16);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 4.5rem rgba(82, 184, 171, 0.025),
+      0 0 0 9rem rgba(82, 184, 171, 0.02);
+    pointer-events: none;
+  }
+
+  .divisions .section-head__aside p {
+    color: var(--color-muted-on-dark);
+    font-size: 0.9875rem;
+    line-height: 1.72;
+  }
+
+  .division-list {
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .division-row {
+    --accent: var(--color-teal);
+    --ink-accent: var(--color-teal-bright);
+    display: grid;
+    grid-template-columns: clamp(3.25rem, 6vw, 5.5rem) minmax(0, 1fr) 3rem;
+    gap: clamp(1rem, 2.8vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.5vw, 2.85rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .division-row--blue {
+    --accent: var(--color-blue-light);
+    --ink-accent: var(--color-blue-light);
+  }
+
+  .division-row--coral {
+    --accent: var(--color-coral);
+    --ink-accent: var(--color-coral-light);
+  }
+
+  .division-row--slate {
+    --accent: var(--color-teal-bright);
+    --ink-accent: var(--color-teal-bright);
+  }
+
+  .division-row__number {
+    padding-top: 0.28rem;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4vw, 3.75rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+
+  .division-row__content {
+    min-width: 0;
+  }
+
+  .division-row__head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(1.5rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+
+  .division-row__title h3 {
+    margin: 0;
+    font-size: clamp(1.65rem, 1.1rem + 1.5vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .division-row__title h3 a {
+    color: var(--color-white);
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition:
+      color var(--duration-base) var(--ease-standard),
+      background-size var(--duration-base) var(--ease-out);
+  }
+
+  .division-row:hover .division-row__title h3 a,
+  .division-row__title h3 a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .division-row__tagline {
+    margin-top: 0.55rem;
+    color: var(--ink-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  .division-row__summary {
+    color: var(--color-muted-on-dark);
+    font-size: 0.975rem;
+    line-height: 1.7;
+  }
+
+  .division-row__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem clamp(1.5rem, 3vw, 3rem);
+    margin-top: clamp(1.4rem, 2.4vw, 2rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  .division-row__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-muted-light);
+    font-size: 0.625rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .division-row__details p {
+    color: #d0dbe0;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+
+  .division-row__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-xs);
+    color: var(--color-white);
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
+  }
+
+  .division-row__link:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--color-navy);
+  }
+
+  .division-row__link :global(svg) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .division-row__link:hover :global(svg) {
+    transform: translate(2px, -2px);
+  }
+
+  .divisions__note {
+    margin-top: 2rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.875rem;
+  }
+
+  .divisions__note a {
+    color: var(--color-white);
+    text-decoration: underline;
+    text-decoration-color: var(--color-teal);
+    text-underline-offset: 0.25em;
+  }
+
+  .divisions__note a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 880px) {
+    .division-row__head {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .division-row {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: 0.85rem;
+      padding-block: 1.65rem;
+    }
+
+    .division-row__number {
+      font-size: 2rem;
+    }
+
+    .division-row__link {
+      display: none;
+    }
+
+    .division-row__details {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+</style>

@@ -1,0 +1,231 @@
+---
+interface Props {
+  steps: string[];
+  number: string;
+  input: string;
+  output: string;
+  accent: "teal" | "blue" | "coral" | "slate";
+  caption: string;
+}
+
+const { steps, number, input, output, accent, caption } = Astro.props;
+const captionId = `process-caption-${number.replace(/\W+/g, "")}`;
+---
+
+<figure class={`process-rail process-rail--${accent} reveal`} aria-labelledby={captionId}>
+  <div class="process-rail__bar">
+    <span class="process-rail__label">NBS / Engagement sequence</span>
+    <span class="process-rail__fig">Fig. {number}</span>
+  </div>
+
+  <div class="process-rail__body">
+    <div class="process-rail__endpoint process-rail__endpoint--input">
+      <span class="process-rail__endpoint-tag">Input</span>
+      <span class="process-rail__endpoint-text">{input}</span>
+    </div>
+
+    <div class="process-rail__rail">
+      <ol class="process-rail__steps">
+        {
+          steps.map((step, index) => (
+            <li class="process-rail__step">
+              <span class="process-rail__node" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span class="process-rail__step-label">{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="process-rail__endpoint process-rail__endpoint--output">
+      <span class="process-rail__endpoint-tag">Output</span>
+      <span class="process-rail__endpoint-text">{output}</span>
+    </div>
+  </div>
+
+  <figcaption id={captionId} class="process-rail__caption">
+    {caption}
+  </figcaption>
+</figure>
+
+<style>
+  .process-rail {
+    --rail-accent: var(--color-teal);
+    --rail-ink: var(--color-teal-ink);
+    margin: 0;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .process-rail--blue {
+    --rail-accent: var(--color-blue);
+    --rail-ink: var(--color-blue-ink);
+  }
+
+  .process-rail--coral {
+    --rail-accent: var(--color-coral);
+    --rail-ink: var(--color-coral-ink);
+  }
+
+  .process-rail--slate {
+    --rail-accent: var(--color-navy);
+    --rail-ink: var(--color-navy);
+  }
+
+  .process-rail__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem clamp(1.25rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-neutral);
+  }
+
+  .process-rail__label,
+  .process-rail__fig {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .process-rail__body {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.7fr) minmax(0, 2.2fr) minmax(9rem, 0.7fr);
+    align-items: stretch;
+  }
+
+  .process-rail__endpoint {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .process-rail__endpoint--output {
+    background: var(--color-navy-soft);
+  }
+
+  .process-rail__endpoint-tag {
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .process-rail__endpoint-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .process-rail__rail {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1rem, 2.2vw, 1.75rem);
+  }
+
+  .process-rail__steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .process-rail__steps::before {
+    content: "";
+    position: absolute;
+    top: 1.375rem;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: var(--rail-accent);
+  }
+
+  .process-rail__step {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  .process-rail__node {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--color-white);
+    border: 2px solid var(--rail-accent);
+    border-radius: var(--radius-xs);
+    color: var(--rail-ink);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .process-rail__step-label {
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .process-rail__caption {
+    padding: 0.85rem clamp(1.25rem, 3vw, 2rem);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 900px) {
+    .process-rail__body {
+      grid-template-columns: 1fr;
+    }
+
+    .process-rail__endpoint {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 0.85rem;
+      padding-block: 1rem;
+    }
+
+    .process-rail__steps {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .process-rail__steps::before {
+      top: 1.375rem;
+      bottom: 1.375rem;
+      left: 1.375rem;
+      right: auto;
+      width: 1px;
+      height: auto;
+    }
+
+    .process-rail__step {
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      align-items: center;
+      justify-items: start;
+      gap: 1rem;
+      text-align: left;
+    }
+  }
+</style>

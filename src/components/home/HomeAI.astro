@@ -1,0 +1,275 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import AiWorkflowMap from "../AiWorkflowMap.astro";
+
+const applications = [
+  {
+    title: "AI sales agents",
+    description: "Research prospects, qualify enquiries and prepare follow-up for human review.",
+  },
+  {
+    title: "Business assistants",
+    description: "Answer questions from approved documents, policies and systems, and cite the sources.",
+  },
+  {
+    title: "Intelligent document processing",
+    description: "Extract, validate and route information from forms and business documents.",
+  },
+  {
+    title: "Workflow agents",
+    description: "Coordinate hand-offs, notifications and system updates across the tools you use.",
+  },
+  {
+    title: "Customer operations",
+    description: "Support faster, more consistent handling of enquiries and service requests.",
+  },
+  {
+    title: "Custom AI applications",
+    description: "Purpose-built tools embedded in a specific business process or service.",
+  },
+];
+---
+
+<section class="ai section" id="ai" aria-labelledby="ai-title">
+  <div class="container">
+    <div class="ai__grid">
+      <div class="ai__copy">
+        <p class="eyebrow reveal">AI at the centre</p>
+        <h2 id="ai-title" class="reveal">AI that earns its place in the business.</h2>
+        <p class="lead ai__lead reveal" style="--reveal-delay: 70ms">
+          AI becomes valuable when it is connected to the right data, workflows, people and business
+          objectives.
+        </p>
+        <p class="ai__body reveal" style="--reveal-delay: 110ms">
+          We treat AI as a capability to be engineered into how work gets done. It is not a feature
+          to add for its own sake. That means starting with the business problem, assessing whether AI or
+          simpler automation is appropriate, and designing oversight before anything reaches a
+          customer.
+        </p>
+
+        <div class="ai__callout reveal" style="--reveal-delay: 150ms">
+          <span class="ai__callout-mark" aria-hidden="true"></span>
+          <p>
+            <strong>AI is an amplifier, not an autopilot.</strong>
+            We build for verification, escalation and human accountability from the start.
+          </p>
+        </div>
+
+        <a class="text-link reveal" href="/solutions/ai-digital" style="--reveal-delay: 180ms">
+          Explore AI &amp; Digital Engineering
+          <ArrowIcon />
+        </a>
+      </div>
+
+      <div class="ai__visual">
+        <AiWorkflowMap />
+      </div>
+    </div>
+
+    <div class="ai__applications">
+      <div class="ai__app-head reveal" aria-hidden="true">
+        <span>Selected applications</span>
+        <span>What it does</span>
+      </div>
+      <ul class="ai__app-list">
+        {
+          applications.map((application, index) => (
+            <li class="reveal" style={`--reveal-delay: ${index * 45}ms`}>
+              <a class="ai__app" href="/solutions/ai-digital">
+                <span class="ai__app-num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{application.title}</h3>
+                <p>{application.description}</p>
+                <ArrowIcon class="ai__app-arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai {
+    background: var(--color-white);
+    overflow: hidden;
+  }
+
+  .ai__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .ai__copy h2 {
+    margin-top: 1.25rem;
+    max-width: 12ch;
+  }
+
+  .ai__lead {
+    margin-top: clamp(1.5rem, 2.6vw, 2.1rem);
+    max-width: 32rem;
+  }
+
+  .ai__body {
+    margin-top: 1.1rem;
+    color: var(--color-muted);
+    font-size: 0.975rem;
+    line-height: 1.72;
+  }
+
+  .ai__callout {
+    display: grid;
+    grid-template-columns: 2px minmax(0, 1fr);
+    gap: 1.05rem;
+    margin-block: 1.8rem;
+    max-width: 34rem;
+  }
+
+  .ai__callout-mark {
+    background: var(--color-coral);
+  }
+
+  .ai__callout p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .ai__callout strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-navy);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .ai__visual {
+    min-width: 0;
+  }
+
+  .ai__applications {
+    margin-top: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .ai__app-head,
+  .ai__app {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 0.82fr) minmax(0, 1.18fr) 1.25rem;
+    gap: clamp(0.85rem, 2.5vw, 2.5rem);
+    align-items: baseline;
+  }
+
+  .ai__app-head {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-navy);
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .ai__app-head span:first-child {
+    grid-column: 1 / 3;
+  }
+
+  .ai__app {
+    padding-block: 1.12rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-navy);
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .ai__app:hover {
+    background: var(--color-neutral);
+  }
+
+  .ai__app-num {
+    color: var(--color-teal-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .ai__app h3 {
+    font-size: clamp(1rem, 0.94rem + 0.25vw, 1.16rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .ai__app p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+
+  .ai__app :global(.ai__app-arrow) {
+    align-self: center;
+    color: var(--color-muted);
+    opacity: 0.65;
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-standard);
+  }
+
+  .ai__app:hover :global(.ai__app-arrow),
+  .ai__app:focus-visible :global(.ai__app-arrow) {
+    color: var(--color-blue-ink);
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 980px) {
+    .ai__grid {
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+    }
+
+    .ai__copy {
+      max-width: 42rem;
+    }
+
+    .ai__copy h2 {
+      max-width: 18ch;
+    }
+
+    .ai__visual {
+      max-width: 46rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ai__app-head {
+      display: none;
+    }
+
+    .ai__app {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.3rem 0.65rem;
+      align-items: start;
+    }
+
+    .ai__app-num {
+      grid-row: 1 / 3;
+      padding-top: 0.28rem;
+    }
+
+    .ai__app h3 {
+      grid-column: 2;
+    }
+
+    .ai__app p {
+      grid-column: 2;
+    }
+
+    .ai__app :global(.ai__app-arrow) {
+      display: none;
+    }
+  }
+</style>

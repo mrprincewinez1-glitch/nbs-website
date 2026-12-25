@@ -1,0 +1,555 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import HeroSystemMap from "../../components/HeroSystemMap.astro";
+import SolutionsCTA from "../../components/solutions/SolutionsCTA.astro";
+import { divisions } from "../../data/divisions";
+import { entryPoints } from "../../data/solutions";
+import { site } from "../../config/site";
+
+const title = "Solutions | NewWorld Business Solutions";
+const description =
+  "Explore the four connected NBS divisions: Business Advisory, Sales & Growth Systems, AI & Digital Engineering, and Learning & Development.";
+
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Solutions",
+    url: new URL("/solutions", origin).href,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: divisions.length,
+      itemListElement: divisions.map((division) => ({
+        "@type": "ListItem",
+        position: Number(division.number),
+        name: division.name,
+        url: new URL(division.slug, origin).href,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Solutions", item: new URL("/solutions", origin).href },
+    ],
+  },
+];
+
+const methodSteps = [
+  { number: "01", verb: "Understand", tone: "teal" },
+  { number: "02", verb: "Design", tone: "blue" },
+  { number: "03", verb: "Build", tone: "coral" },
+  { number: "04", verb: "Enable", tone: "slate" },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- Hero -->
+  <section class="solutions-hero section" aria-labelledby="solutions-hero-title">
+    <div class="container solutions-hero__grid">
+      <div class="solutions-hero__copy reveal">
+        <p class="eyebrow">Solutions</p>
+        <h1 id="solutions-hero-title">One connected business.<br />Four disciplines.</h1>
+        <p class="lead">
+          Business Advisory, Sales &amp; Growth Systems, AI &amp; Digital Engineering, and Learning
+          &amp; Development. Each stands on its own. Together they solve the problems that do not
+          fit neatly into one department.
+        </p>
+        <div class="solutions-hero__actions">
+          <a class="button button--primary" href="/contact">
+            Book a free consultation
+            <ArrowIcon />
+          </a>
+          <a class="text-link" href="/#method">
+            See how we work
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+      <div class="solutions-hero__visual reveal" style="--reveal-delay: 100ms">
+        <HeroSystemMap />
+      </div>
+    </div>
+  </section>
+
+  <!-- The four disciplines -->
+  <section class="solutions-index section section--neutral" aria-labelledby="solutions-index-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">The NBS system</p>
+          <h2 id="solutions-index-title">Choose the discipline.<br />Keep the whole business in view.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            We do not begin with a product to sell. An engagement can start in one division and
+            connect to others as the work requires, with one coherent view of the business.
+          </p>
+          <a class="text-link" href="/#position">
+            Read our position
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+
+      <ol class="discipline-index">
+        {
+          divisions.map((division, index) => (
+            <li
+              class={`discipline-row discipline-row--${division.accent} reveal`}
+              style={`--reveal-delay: ${index * 70}ms`}
+            >
+              <span class="discipline-row__number" aria-hidden="true">
+                {division.number}
+              </span>
+              <div class="discipline-row__main">
+                <div class="discipline-row__head">
+                  <h3>
+                    <a href={division.slug}>{division.name}</a>
+                  </h3>
+                  <p class="discipline-row__tagline">{division.tagline}</p>
+                </div>
+                <p class="discipline-row__summary">{division.summary}</p>
+                <div class="discipline-row__meta">
+                  <div>
+                    <span class="discipline-row__label">Typical problems</span>
+                    <p>{division.problems.join(" · ")}</p>
+                  </div>
+                  <div>
+                    <span class="discipline-row__label">Capabilities</span>
+                    <p>{division.capabilities.length} services across this discipline</p>
+                  </div>
+                </div>
+              </div>
+              <a
+                class="discipline-row__link"
+                href={division.slug}
+                aria-label={`Explore ${division.name}`}
+              >
+                <ArrowIcon size={20} direction="up-right" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Where to begin -->
+  <section class="entry-points section" aria-labelledby="entry-points-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title reveal">
+          <p class="eyebrow">Starting points</p>
+          <h2 id="entry-points-title">Start with the problem, not the package.</h2>
+        </div>
+        <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+          <p>
+            These are common situations we can help you assess. They are starting points for a
+            conversation, not fixed packages or guaranteed outcomes.
+          </p>
+        </div>
+      </div>
+
+      <ol class="entry-grid">
+        {
+          entryPoints.map((point, index) => (
+            <li class="entry-card reveal" style={`--reveal-delay: ${index * 60}ms`}>
+              <span class="entry-card__number" aria-hidden="true">
+                {point.number}
+              </span>
+              <h3>{point.situation}</h3>
+              <p class="entry-card__detail">{point.detail}</p>
+              <div class="entry-card__foot">
+                <span class="entry-card__label">Usually starts with</span>
+                <a class="text-link" href={`/solutions/${point.recommended}`}>
+                  {divisions.find((division) => division.id === point.recommended)?.name}
+                  <ArrowIcon />
+                </a>
+                <p class="entry-card__reason">{point.reason}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Shared method strip -->
+  <section class="method-strip section section--compact section--neutral" aria-labelledby="method-strip-title">
+    <div class="container method-strip__inner reveal">
+      <div>
+        <p class="eyebrow">The NBS method</p>
+        <h2 id="method-strip-title">One logic, whatever the scope.</h2>
+      </div>
+      <ol class="method-strip__steps">
+        {
+          methodSteps.map((step) => (
+            <li class={`method-strip__step method-strip__step--${step.tone}`}>
+              <span aria-hidden="true">{step.number}</span>
+              <strong>{step.verb}</strong>
+            </li>
+          ))
+        }
+      </ol>
+      <a class="text-link" href="/#method">
+        Explore the full method
+        <ArrowIcon />
+      </a>
+    </div>
+  </section>
+
+  <SolutionsCTA
+    eyebrow="Free 30-minute discovery call"
+    title="Bring us the problem, not the preset."
+    copy="Tell us what is constraining the business and request a free 30-minute discovery call. We will work out which disciplines belong in the response."
+    label="Book a free consultation"
+    note="Every engagement is scoped around your objectives and constraints."
+    secondary={{ label: "Explore insights", href: "/insights" }}
+  />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .solutions-hero {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .solutions-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    width: 46%;
+    background-image: var(--pattern-grid-light);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .solutions-hero__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .solutions-hero__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .solutions-hero h1 {
+    max-width: 15ch;
+    font-size: clamp(2.9rem, 1.7rem + 4.2vw, 5.5rem);
+  }
+
+  .solutions-hero .lead {
+    max-width: 37rem;
+    color: var(--color-muted);
+  }
+
+  .solutions-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Discipline index */
+  .discipline-index {
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .discipline-row {
+    --row-ink: var(--color-teal-ink);
+    display: grid;
+    grid-template-columns: clamp(3.25rem, 6vw, 5.5rem) minmax(0, 1fr) 3rem;
+    gap: clamp(1rem, 2.8vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .discipline-row--blue {
+    --row-ink: var(--color-blue-ink);
+  }
+
+  .discipline-row--coral {
+    --row-ink: var(--color-coral-ink);
+  }
+
+  .discipline-row--slate {
+    --row-ink: var(--color-navy);
+  }
+
+  .discipline-row__number {
+    padding-top: 0.2rem;
+    color: var(--row-ink);
+    font-family: var(--font-heading);
+    font-size: clamp(2.35rem, 4vw, 3.75rem);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.06em;
+  }
+
+  .discipline-row__main {
+    min-width: 0;
+  }
+
+  .discipline-row__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .discipline-row h3 {
+    font-size: clamp(1.55rem, 1.05rem + 1.5vw, 2.35rem);
+    font-weight: 650;
+  }
+
+  .discipline-row h3 a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--duration-base) var(--ease-out);
+  }
+
+  .discipline-row:hover h3 a,
+  .discipline-row h3 a:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .discipline-row__tagline {
+    color: var(--row-ink);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .discipline-row__summary {
+    max-width: 46rem;
+    margin-top: 0.7rem;
+    color: var(--color-muted);
+    font-size: 0.975rem;
+    line-height: 1.7;
+  }
+
+  .discipline-row__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem clamp(1.5rem, 3vw, 3rem);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .discipline-row__label {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .discipline-row__meta p {
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .discipline-row__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    transition:
+      background-color var(--duration-base) var(--ease-standard),
+      border-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
+  }
+
+  .discipline-row__link:hover {
+    border-color: var(--row-ink);
+    background: var(--row-ink);
+    color: var(--color-white);
+  }
+
+  /* Entry points */
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .entry-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-coral);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .entry-card__number {
+    color: var(--color-coral-ink);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .entry-card h3 {
+    margin-top: 0.85rem;
+    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.6rem);
+  }
+
+  .entry-card__detail {
+    margin-top: 0.65rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .entry-card__foot {
+    display: grid;
+    justify-items: start;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+  }
+
+  .entry-card__label {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .entry-card__reason {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* Method strip */
+  .method-strip__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .method-strip h2 {
+    margin-top: 1rem;
+    font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.5rem);
+  }
+
+  .method-strip__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem clamp(0.75rem, 2vw, 1.75rem);
+  }
+
+  .method-strip__step {
+    --step-accent: var(--color-teal);
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--step-accent);
+  }
+
+  .method-strip__step--blue {
+    --step-accent: var(--color-blue);
+  }
+
+  .method-strip__step--coral {
+    --step-accent: var(--color-coral);
+  }
+
+  .method-strip__step--slate {
+    --step-accent: var(--color-navy);
+  }
+
+  .method-strip__step span {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .method-strip__step strong {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 1024px) {
+    .solutions-hero__grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .solutions-hero__visual {
+      max-width: 35rem;
+    }
+
+    .method-strip__inner {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .discipline-row {
+      grid-template-columns: 2.6rem minmax(0, 1fr);
+      gap: 0.85rem;
+      padding-block: 1.6rem;
+    }
+
+    .discipline-row__number {
+      font-size: 2rem;
+    }
+
+    .discipline-row__link {
+      display: none;
+    }
+
+    .discipline-row__meta {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    .method-strip__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

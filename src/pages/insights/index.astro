@@ -1,0 +1,509 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArrowIcon from "../../components/ArrowIcon.astro";
+import { site } from "../../config/site";
+
+const entries = (await getCollection("insights", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+
+const [featured, ...rest] = entries;
+const categories = [...new Set(entries.map((entry) => entry.data.category))].sort();
+const listEntries = featured ? rest : entries;
+
+const formatDate = (date: Date): string =>
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+
+const categoryTone: Record<string, string> = {
+  "Sales Systems": "blue",
+  "AI & Automation": "coral",
+  "AI Adoption": "teal",
+  "Business Strategy": "slate",
+  "Digital Transformation": "blue",
+  Learning: "teal",
+};
+
+const description =
+  "Practical perspectives from NBS on sales systems, AI adoption, automation, digital transformation and business technology.";
+const origin = Astro.site ?? new URL(site.websiteUrl);
+const insightsUrl = new URL("/insights", origin).href;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Insights",
+    url: insightsUrl,
+    description,
+    isPartOf: { "@type": "WebSite", name: site.name, url: origin.href },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: entries.length,
+      itemListElement: entries.map((entry, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: entry.data.title,
+        url: new URL(`/insights/${entry.id}`, origin).href,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: origin.href },
+      { "@type": "ListItem", position: 2, name: "Insights", item: insightsUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Insights | NewWorld Business Solutions" description={description} schema={schema}>
+  <section class="insights-hero section section--compact section--neutral">
+    <div class="container">
+      <p class="eyebrow">Insights &amp; resources</p>
+      <h1>Practical thinking for building better businesses.</h1>
+      <p class="lead">
+        Plain-language perspectives on sales systems, AI adoption, automation and digital
+        transformation. Every article is written to be useful in the real world, not to fill a
+        content calendar.
+      </p>
+    </div>
+  </section>
+
+  {
+    featured && (
+      <section class="featured section" aria-labelledby="featured-title">
+        <div class="container">
+          <div class="featured__head reveal">
+            <h2 id="featured-title">Latest article</h2>
+            <span>{featured.data.category}</span>
+          </div>
+          <article class={`featured__card featured__card--${categoryTone[featured.data.category] ?? "blue"} reveal`} style="--reveal-delay: 70ms">
+            <div class="featured__meta">
+              <time datetime={featured.data.publishDate.toISOString()}>
+                {formatDate(featured.data.publishDate)}
+              </time>
+              <span>{featured.data.readingTime}</span>
+              <span>By {featured.data.author}</span>
+            </div>
+            <h3>
+              <a href={`/insights/${featured.id}`}>{featured.data.title}</a>
+            </h3>
+            <p class="featured__dek">{featured.data.description}</p>
+            <a class="button button--primary" href={`/insights/${featured.id}`}>
+              Read the article
+              <ArrowIcon />
+            </a>
+          </article>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="insights-index section section--neutral" aria-labelledby="all-insights-title" data-insights>
+    <div class="container">
+      <div class="insights-index__head">
+        <h2 id="all-insights-title">All articles</h2>
+        <p data-insights-count>
+          {entries.length} {entries.length === 1 ? "article" : "articles"} · Written by NBS Editorial
+        </p>
+      </div>
+
+      {
+        categories.length > 1 && (
+          <div class="insights-filters" role="group" aria-label="Filter articles by topic">
+            <button type="button" class="filter-btn is-active" data-insights-filter="all" aria-pressed="true">
+              All topics
+            </button>
+            {categories.map((category) => (
+              <button type="button" class="filter-btn" data-insights-filter={category} aria-pressed="false">
+                {category}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        entries.length > 0 ? (
+          <ol class="post-list">
+            {entries.map((entry, index) => (
+              <li
+                class={`post-row post-row--${categoryTone[entry.data.category] ?? "blue"}`}
+                data-category={entry.data.category}
+              >
+                <span class="post-row__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div class="post-row__main">
+                  <div class="post-row__meta">
+                    <span class="post-row__cat">
+                      <span class="post-row__dot" aria-hidden="true" />
+                      {entry.data.category}
+                    </span>
+                    <time datetime={entry.data.publishDate.toISOString()}>
+                      {formatDate(entry.data.publishDate)}
+                    </time>
+                    <span>{entry.data.readingTime}</span>
+                  </div>
+                  <h3>
+                    <a href={`/insights/${entry.id}`}>{entry.data.title}</a>
+                  </h3>
+                  <p>{entry.data.description}</p>
+                </div>
+                <a class="post-row__link" href={`/insights/${entry.id}`} aria-label={`Read ${entry.data.title}`}>
+                  <span>Read</span>
+                  <ArrowIcon size={18} direction="up-right" />
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="body-muted">Insights are being prepared for publication.</p>
+        )
+      }
+      <p class="insights-empty" data-insights-empty hidden>No articles in this topic yet.</p>
+
+      {featured && listEntries.length > 0 && <p class="insights-footnote">All articles above are written by NBS Editorial.</p>}
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>("[data-insights]");
+    const buttons = root?.querySelectorAll<HTMLButtonElement>("[data-insights-filter]");
+    const rows = root?.querySelectorAll<HTMLElement>(".post-row");
+    const count = root?.querySelector<HTMLElement>("[data-insights-count]");
+    const empty = root?.querySelector<HTMLElement>("[data-insights-empty]");
+
+    buttons?.forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.insightsFilter ?? "all";
+        let shown = 0;
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        rows?.forEach((row) => {
+          const match = filter === "all" || row.dataset.category === filter;
+          row.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (count) {
+          count.textContent = `${shown} ${shown === 1 ? "article" : "articles"} · Written by NBS Editorial`;
+        }
+        if (empty) empty.hidden = shown > 0;
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .insights-hero h1 {
+    margin-top: 1.35rem;
+    max-width: 15ch;
+    font-size: clamp(2.6rem, 1.7rem + 3.7vw, 5.25rem);
+  }
+
+  .insights-hero .lead {
+    max-width: 43rem;
+    margin-top: 1.6rem;
+    color: var(--color-muted);
+  }
+
+  /* Featured article */
+  .featured__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-navy);
+  }
+
+  .featured__head h2 {
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .featured__head span {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .featured__card {
+    --feature-accent: var(--color-blue);
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    margin-top: 1.5rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--feature-accent);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .featured__card--teal {
+    --feature-accent: var(--color-teal);
+  }
+
+  .featured__card--coral {
+    --feature-accent: var(--color-coral);
+  }
+
+  .featured__card--slate {
+    --feature-accent: var(--color-navy);
+  }
+
+  .featured__meta,
+  .post-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1rem;
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .featured__card h3 {
+    max-width: 24ch;
+    font-size: clamp(1.8rem, 1.25rem + 2vw, 3.1rem);
+    line-height: 1.12;
+  }
+
+  .featured__card h3 a {
+    color: var(--color-navy);
+    transition: color var(--duration-base) var(--ease-standard);
+  }
+
+  .featured__card h3 a:hover,
+  .featured__card h3 a:focus-visible {
+    color: var(--color-blue-ink);
+  }
+
+  .featured__dek {
+    max-width: 46rem;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .featured__card .button {
+    margin-top: 0.4rem;
+  }
+
+  /* All articles */
+  .insights-index__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-navy);
+  }
+
+  .insights-index__head h2 {
+    font-size: 0.75rem;
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .insights-index__head p {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .insights-filters {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  html.js .insights-filters {
+    display: flex;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-navy);
+  }
+
+  .filter-btn.is-active {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .post-list {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .post-row {
+    --post-accent: var(--color-blue);
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr) 3.25rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.6rem, 3.2vw, 2.35rem);
+    border-bottom: 1px solid var(--color-border-strong);
+  }
+
+  .post-row[hidden] {
+    display: none;
+  }
+
+  .post-row--teal {
+    --post-accent: var(--color-teal);
+  }
+
+  .post-row--coral {
+    --post-accent: var(--color-coral);
+  }
+
+  .post-row--slate {
+    --post-accent: var(--color-muted);
+  }
+
+  .post-row__num {
+    padding-top: 0.2rem;
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .post-row__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-navy);
+  }
+
+  .post-row__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--post-accent);
+  }
+
+  .post-row h3 {
+    margin-top: 0.75rem;
+    max-width: 24ch;
+    font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.35rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.14;
+  }
+
+  .post-row h3 a {
+    color: var(--color-navy);
+    transition: color var(--duration-base) var(--ease-standard);
+  }
+
+  .post-row h3 a:hover,
+  .post-row h3 a:focus-visible {
+    color: var(--color-blue-ink);
+  }
+
+  .post-row__main > p {
+    max-width: 43rem;
+    margin-top: 0.8rem;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    line-height: 1.68;
+  }
+
+  .post-row__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-xs);
+    color: var(--color-navy);
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      border-color var(--duration-base) var(--ease-standard),
+      background-color var(--duration-base) var(--ease-standard),
+      color var(--duration-base) var(--ease-standard);
+  }
+
+  .post-row__link span {
+    display: none;
+  }
+
+  .post-row__link:hover {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+
+  .insights-empty,
+  .insights-footnote {
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .post-row {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .post-row__link {
+      grid-column: 2;
+      width: auto;
+      height: auto;
+      justify-self: start;
+      padding: 0.55rem 0.8rem;
+      border-color: var(--color-border);
+    }
+
+    .post-row__link span {
+      display: inline;
+    }
+  }
+</style>

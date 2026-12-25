@@ -1,0 +1,222 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+---
+
+<section class="final-cta section section--compact" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-panel on-dark reveal">
+      <div class="cta-panel__copy">
+        <p class="eyebrow">Free 30-minute discovery call</p>
+        <h2 id="cta-title">
+          The next stage of your business starts with a
+          <em>better conversation.</em>
+        </h2>
+        <p class="cta-panel__lead">
+          Tell us what your organisation is working towards. Request a free 30-minute discovery
+          call and we will identify the challenges, opportunities and solutions that matter.
+        </p>
+        <div class="cta-panel__actions">
+          <a class="button button--teal" href="/contact">
+            Book a free consultation
+            <ArrowIcon />
+          </a>
+          <a class="text-link text-link--light" href="/approach">
+            See how we work
+            <ArrowIcon />
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-panel__art" aria-hidden="true">
+        <svg viewBox="0 0 420 420" fill="none" focusable="false">
+          <circle cx="210" cy="210" r="200" stroke="#FFFFFF" stroke-opacity="0.1" />
+          <line x1="210" y1="22" x2="210" y2="398" stroke="#FFFFFF" stroke-opacity="0.08" />
+          <line x1="22" y1="210" x2="398" y2="210" stroke="#FFFFFF" stroke-opacity="0.08" />
+
+          <circle
+            cx="210"
+            cy="210"
+            r="190"
+            pathLength="100"
+            stroke="#52B8AB"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-dasharray="42 58"
+            transform="rotate(-118 210 210)"
+          />
+          <circle
+            cx="210"
+            cy="210"
+            r="150"
+            pathLength="100"
+            stroke="#7CA3F5"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-dasharray="28 72"
+            transform="rotate(24 210 210)"
+          />
+          <circle
+            cx="210"
+            cy="210"
+            r="110"
+            pathLength="100"
+            stroke="#D06B64"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-dasharray="18 82"
+            transform="rotate(-22 210 210)"
+          />
+          <circle
+            cx="210"
+            cy="210"
+            r="70"
+            pathLength="100"
+            stroke="#FFFFFF"
+            stroke-opacity="0.4"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-dasharray="10 90"
+            transform="rotate(80 210 210)"
+          />
+
+          <circle cx="121" cy="42" r="5" fill="#52B8AB" />
+          <circle cx="369" cy="314" r="5" fill="#52B8AB" />
+          <circle cx="347" cy="271" r="4.5" fill="#7CA3F5" />
+          <circle cx="124" cy="333" r="4.5" fill="#7CA3F5" />
+          <circle cx="312" cy="169" r="4" fill="#F2B4AF" />
+          <circle cx="290" cy="285" r="4" fill="#F2B4AF" />
+          <circle cx="222" cy="279" r="3" fill="#FFFFFF" />
+          <circle cx="179" cy="273" r="3" fill="#FFFFFF" />
+
+          <circle cx="210" cy="210" r="25" fill="#0F1B22" stroke="#FFFFFF" stroke-opacity="0.28" />
+          <circle cx="210" cy="210" r="5" fill="#52B8AB" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background: var(--color-white);
+  }
+
+  .cta-panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1.36fr) minmax(15rem, 0.64fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding: clamp(2.1rem, 5.5vw, 5.25rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+
+  .cta-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 55%;
+    z-index: -1;
+    background-image: var(--pattern-grid-dark);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 100%);
+    pointer-events: none;
+  }
+
+  .cta-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--color-teal) 0 42%,
+      var(--color-blue) 42% 74%,
+      var(--color-coral) 74% 100%
+    );
+  }
+
+  .cta-panel__copy {
+    display: grid;
+    justify-items: start;
+  }
+
+  .cta-panel h2 {
+    margin-top: 1.4rem;
+    max-width: 17ch;
+    font-size: clamp(2.25rem, 1.5rem + 2.9vw, 4.35rem);
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -0.045em;
+  }
+
+  .cta-panel h2 em {
+    display: block;
+    color: var(--color-teal);
+    font-style: normal;
+  }
+
+  .cta-panel__lead {
+    max-width: 36rem;
+    margin-top: clamp(1.35rem, 2.6vw, 1.9rem);
+    color: var(--color-muted-on-dark);
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.68;
+  }
+
+  .cta-panel__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: clamp(1.75rem, 3vw, 2.35rem);
+  }
+
+  .cta-panel__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cta-panel__art svg {
+    width: min(100%, 24rem);
+    height: auto;
+    overflow: visible;
+  }
+
+  @media (max-width: 920px) {
+    .cta-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-panel__art {
+      position: absolute;
+      top: 50%;
+      right: -7rem;
+      z-index: -1;
+      width: 26rem;
+      opacity: 0.32;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .cta-panel h2 {
+      max-width: 20ch;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .cta-panel__art {
+      top: auto;
+      right: -10rem;
+      bottom: -11rem;
+      width: 24rem;
+      opacity: 0.22;
+      transform: none;
+    }
+  }
+</style>

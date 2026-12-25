@@ -1,0 +1,165 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import { site } from "../../config/site";
+import { industries } from "../../data/industries";
+---
+
+<section
+  class="industries section section--neutral"
+  id="industries"
+  aria-labelledby="industries-title"
+>
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__title reveal">
+        <p class="eyebrow">Industries</p>
+        <h2 id="industries-title">Sector context shapes the solution.</h2>
+      </div>
+      <div class="section-head__aside reveal" style="--reveal-delay: 90ms">
+        <p>
+          The same capability looks different in every sector. We start by understanding the
+          operating reality: customers, documents, hand-offs and constraints. Then we apply the right
+          combination of NBS disciplines.
+        </p>
+        <a class="text-link" href="/industries">
+          View all industries
+          <ArrowIcon />
+        </a>
+      </div>
+    </div>
+
+    <ul class="industry-grid">
+      {
+        industries.map((industry, index) => (
+          <li class="industry-entry reveal" style={`--reveal-delay: ${(index % 3) * 70}ms`}>
+            <a class="industry-entry__link" href={`/industries#${industry.id}`}>
+              <span class="industry-entry__num">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{industry.name}</h3>
+              <p>{industry.challenge}</p>
+              <span class="industry-entry__more">
+                Sector context
+                <ArrowIcon size={14} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    {
+      site.demoMode && (
+        <p class="industries__note reveal">
+          Sector examples describe where NBS capabilities may apply. They are not claims of prior
+          client engagements or sector-specific credentials.
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .industries .section-head__aside p {
+    color: var(--color-muted);
+    font-size: 0.9875rem;
+    line-height: 1.72;
+  }
+
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--color-border-strong);
+    border-left: 1px solid var(--color-border);
+    background: var(--color-white);
+  }
+
+  .industry-entry {
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+
+  .industry-entry:hover {
+    background: var(--color-neutral);
+  }
+
+  .industry-entry__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 13rem;
+    padding: clamp(1.3rem, 2.2vw, 1.8rem) clamp(1.15rem, 2vw, 1.65rem) 1.35rem;
+    color: var(--color-navy);
+  }
+
+  .industry-entry__num {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  .industry-entry h3 {
+    margin-top: 1.05rem;
+    font-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .industry-entry p {
+    margin-top: 0.7rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+
+  .industry-entry__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+    color: var(--color-blue-ink);
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.4;
+    opacity: 0.8;
+    transition:
+      opacity var(--duration-base) var(--ease-standard),
+      gap var(--duration-base) var(--ease-out);
+  }
+
+  .industry-entry:hover .industry-entry__more {
+    opacity: 1;
+    gap: 0.65rem;
+  }
+
+  .industries__note {
+    max-width: 52rem;
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .industry-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .industry-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .industry-entry__link {
+      min-height: 0;
+    }
+
+    .industry-entry__more {
+      padding-top: 1.1rem;
+    }
+  }
+</style>

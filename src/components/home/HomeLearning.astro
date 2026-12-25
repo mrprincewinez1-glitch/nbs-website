@@ -1,0 +1,279 @@
+---
+import ArrowIcon from "../ArrowIcon.astro";
+import { trainingFormats, trainingTracks } from "../../data/training";
+---
+
+<section class="learning section section--neutral" id="learning" aria-labelledby="learning-title">
+  <div class="container">
+    <div class="learning__panel reveal">
+      <div class="learning__intro on-dark">
+        <p class="eyebrow">Learning &amp; development</p>
+        <h2 id="learning-title">Systems only work when people can run them.</h2>
+        <p class="learning__copy">
+          New processes and technology only stick when teams understand why they matter and how to
+          use them well. Our training is practical, role-relevant and built around the work your
+          people actually do.
+        </p>
+
+        <div class="learning__formats">
+          <span class="learning__formats-label">Formats configured around your team</span>
+          <ul>
+            {trainingFormats.map((format) => <li>{format}</li>)}
+          </ul>
+        </div>
+
+        <div class="learning__actions">
+          <a class="button button--teal" href="/solutions/learning">
+            Explore training
+            <ArrowIcon />
+          </a>
+          <span>No fixed public schedule. Programmes are scoped on enquiry.</span>
+        </div>
+      </div>
+
+      <div class="learning__tracks">
+        {
+          trainingTracks.map((track) => (
+            <article class={`learning-track learning-track--${track.accent}`}>
+              <div class="learning-track__top">
+                <span class="learning-track__num">{track.number}</span>
+                <span class="learning-track__type">
+                  {track.accent === "blue" ? "Sales capability" : "AI capability"}
+                </span>
+              </div>
+              <h3>{track.title}</h3>
+              <p>{track.description}</p>
+              <ul class="learning-track__topics">
+                {track.topics.map((topic) => (
+                  <li>{topic}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .learning__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .learning__intro {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.35rem;
+    padding: clamp(2rem, 4.2vw, 4rem);
+    background: var(--color-navy);
+    color: var(--color-white);
+    overflow: hidden;
+  }
+
+  .learning__intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--pattern-grid-dark);
+    background-size: 3.75rem 3.75rem;
+    -webkit-mask-image: linear-gradient(135deg, transparent 20%, #000 100%);
+    mask-image: linear-gradient(135deg, transparent 20%, #000 100%);
+  }
+
+  .learning__intro::after {
+    content: "04";
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.32em;
+    z-index: -1;
+    color: rgba(255, 255, 255, 0.045);
+    font-family: var(--font-heading);
+    font-size: clamp(11rem, 22vw, 19rem);
+    font-weight: 700;
+    line-height: 0.8;
+    letter-spacing: -0.08em;
+    pointer-events: none;
+  }
+
+  .learning__intro h2 {
+    max-width: 13ch;
+    font-size: clamp(2.1rem, 1.45rem + 2.2vw, 3.6rem);
+  }
+
+  .learning__copy {
+    max-width: 32rem;
+    color: var(--color-muted-on-dark);
+    font-size: 0.975rem;
+    line-height: 1.72;
+  }
+
+  .learning__formats {
+    margin-top: 0.25rem;
+  }
+
+  .learning__formats-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--color-teal);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .learning__formats ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0;
+    color: #dbe5e9;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  .learning__formats li:not(:last-child)::after {
+    content: "·";
+    margin-inline: 0.55rem;
+    color: var(--color-teal);
+  }
+
+  .learning__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.25rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .learning__actions span {
+    max-width: 15rem;
+    color: var(--color-muted-light);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .learning__tracks {
+    display: grid;
+    align-content: center;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+    padding: clamp(2rem, 4.2vw, 4rem);
+  }
+
+  .learning-track {
+    --track-accent: var(--color-teal);
+    --track-ink: var(--color-teal-ink);
+    padding-top: 1.15rem;
+    border-top: 2px solid var(--track-accent);
+  }
+
+  .learning-track--blue {
+    --track-accent: var(--color-blue);
+    --track-ink: var(--color-blue-ink);
+  }
+
+  .learning-track__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .learning-track__num {
+    color: var(--color-muted);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .learning-track__type {
+    color: var(--track-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .learning-track h3 {
+    font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .learning-track > p {
+    max-width: 35rem;
+    margin-top: 0.55rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .learning-track__topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1.5rem;
+    margin-top: 1.15rem;
+  }
+
+  .learning-track__topics li {
+    position: relative;
+    padding-left: 0.9rem;
+    color: var(--color-navy);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .learning-track__topics li::before {
+    content: "";
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    background: var(--track-accent);
+    border-radius: 50%;
+  }
+
+  @media (max-width: 980px) {
+    .learning__panel {
+      grid-template-columns: 1fr;
+    }
+
+    .learning__intro h2 {
+      max-width: 18ch;
+    }
+
+    .learning__actions {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .learning-track__topics {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .learning__formats ul {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .learning__formats li:not(:last-child)::after {
+      content: none;
+    }
+  }
+</style>
