@@ -5,9 +5,13 @@ import { site } from "../config/site";
 
 const title = "Privacy Information (Draft) | NewWorld Business Solutions";
 const description =
-  "Draft privacy notice template for NewWorld Business Solutions. Pending verified legal and business details; excluded from search indexing and the sitemap.";
+  "How NewWorld Business Solutions handles information when you visit this website or contact us by email, WhatsApp or phone.";
 
-const placeholderFields = [
+const email = site.contact.email.trim();
+const phone = site.contact.phone.trim();
+const whatsapp = site.contact.whatsapp.replace(/\D+/g, "");
+
+const legalDetails = [
   { label: "Legal entity name", value: "[to be confirmed]" },
   { label: "Company registration number", value: "[to be confirmed]" },
   { label: "Registered address", value: "[to be confirmed]" },
@@ -23,15 +27,16 @@ const placeholderFields = [
       <p class="eyebrow">Privacy · Draft</p>
       <h1 id="privacy-title">Privacy information</h1>
       <p class="lead">
-        A structured draft notice for {site.name}. It is not yet a final privacy policy: legal
-        entity details, contact channels, hosting arrangements and retention terms must be verified
-        and inserted before publication.
+        This notice explains what information {site.name} ({site.abbreviation}) receives when you
+        visit this website or contact us through the channels published on it, and how we use it.
       </p>
       <div class="draft-banner" role="note">
-        <strong>Draft — not for publication.</strong>
+        <strong>Pending legal details — not for publication.</strong>
         <p>
-          This page is marked <code>noindex, nofollow</code> and excluded from the sitemap. Fields
-          marked <code>[to be confirmed]</code> are intentionally blank rather than invented.
+          This page is marked <code>noindex, nofollow</code> and excluded from the sitemap. The
+          policy text is complete, but the fields marked <code>[to be confirmed]</code> must be
+          filled with verified business and legal details, then reviewed by qualified counsel,
+          before this notice is published.
         </p>
       </div>
     </div>
@@ -43,9 +48,9 @@ const placeholderFields = [
         <p class="privacy-toc__title">Sections</p>
         <ol>
           <li><a href="#controller">01 · Who we are</a></li>
-          <li><a href="#current-site">02 · What this website does now</a></li>
-          <li><a href="#direct-contact">03 · When you contact us directly</a></li>
-          <li><a href="#enquiry-form">04 · Future enquiry form</a></li>
+          <li><a href="#current-site">02 · Visiting this website</a></li>
+          <li><a href="#direct-contact">03 · When you contact us</a></li>
+          <li><a href="#enquiry-composer">04 · The enquiry composer</a></li>
           <li><a href="#cookies">05 · Cookies and third parties</a></li>
           <li><a href="#retention-rights">06 · Retention, rights and contact</a></li>
           <li><a href="#changes">07 · Changes to this notice</a></li>
@@ -57,12 +62,14 @@ const placeholderFields = [
           <h2 id="controller-title">01 · Who we are</h2>
           <p>
             This website is operated by {site.name} ({site.abbreviation}), based in
-            {site.contact.location} and working across {site.contact.coverage}. The legal details
-            below must be completed and verified by the business before this notice is finalised.
+            {site.contact.location} and working across {site.contact.coverage}. For the purposes of
+            applicable data protection law, {site.abbreviation} is the data controller for
+            information received through this website and the contact channels published on it.
+            The verified legal details below must be completed before this notice is finalised.
           </p>
           <dl class="tbd-list">
             {
-              placeholderFields.map((field) => (
+              legalDetails.map((field) => (
                 <div>
                   <dt>{field.label}</dt>
                   <dd>{field.value}</dd>
@@ -73,72 +80,102 @@ const placeholderFields = [
         </section>
 
         <section id="current-site" aria-labelledby="current-site-title">
-          <h2 id="current-site-title">02 · What this website does now</h2>
+          <h2 id="current-site-title">02 · Visiting this website</h2>
           <p>
-            This site is a static brochure. It does not currently include an enquiry form, user
-            accounts, analytics, advertising trackers or embedded third-party services. Browsing
-            the pages does not submit personal information to {site.abbreviation} through the
-            website itself.
+            This website is a static brochure. It does not use cookies, user accounts, analytics,
+            advertising trackers or embedded third-party services. Fonts are self-hosted. Simply
+            reading the pages does not submit personal information to {site.abbreviation} through
+            the website.
           </p>
           <p>
-            Like most websites, the hosting infrastructure may record standard technical request
-            information such as IP address, browser type, requested page and timestamp in server
-            logs. The hosting provider, log retention period and whether logs are used for security
-            or analytics are <code>[to be confirmed]</code>.
+            As with most websites, our hosting infrastructure may record standard technical request
+            information such as IP address, browser type, requested page, referring URL and
+            timestamp in server logs. The hosting provider, hosting location, log retention period
+            and whether logs are used for security or analytics are
+            <code>[to be confirmed]</code>.
           </p>
         </section>
 
         <section id="direct-contact" aria-labelledby="direct-contact-title">
-          <h2 id="direct-contact-title">03 · When you contact us directly</h2>
+          <h2 id="direct-contact-title">03 · When you contact us</h2>
           <p>
-            Once real contact channels are published on this website, any email, phone call or
-            message you send will reach {site.abbreviation} through that channel. We would use the
-            information you provide only to understand and respond to your enquiry, and to manage
-            the resulting business relationship.
+            We publish an email address ({email}), a phone and WhatsApp number ({phone}) and a
+            WhatsApp link. If you contact us through any of these channels, we receive the
+            information you choose to send, which may include your name, organisation, email
+            address, phone number and the contents of your message.
           </p>
           <p>
-            The following must be confirmed before direct contact channels are published: lawful
-            basis for processing, who within the organisation can access enquiries, whether
-            enquiries are shared with any service providers, how long they are retained, and
-            whether any information is transferred outside Ghana.
+            We use that information to understand your enquiry, respond to you, arrange a
+            consultation where requested, and manage the resulting business relationship. Our
+            lawful basis is taking steps at your request before entering into a contract, and our
+            legitimate interest in responding to business enquiries, subject to the applicable law
+            <code>[to be confirmed]</code>.
+          </p>
+          <p>
+            We do not sell personal information. Access is limited to authorised {site.abbreviation}
+            personnel who need it to respond. We do not share enquiry information with other service
+            providers beyond the email, messaging or hosting providers needed to receive and store
+            it, unless required by law <code>[to be confirmed]</code>. Whether enquiry information
+            is transferred outside Ghana, and the safeguards applied if so, are
+            <code>[to be confirmed]</code>.
           </p>
         </section>
 
-        <section id="enquiry-form" aria-labelledby="enquiry-form-title">
-          <h2 id="enquiry-form-title">04 · Future enquiry form</h2>
+        <section id="enquiry-composer" aria-labelledby="enquiry-composer-title">
+          <h2 id="enquiry-composer-title">04 · The enquiry composer</h2>
           <p>
-            An enquiry form is planned for a later build stage. Before it goes live, this notice
-            must state exactly which fields the form collects, whether submissions are delivered by
-            email or another channel, what happens to the data after delivery, and what fallback
-            exists if delivery fails. The form will not claim a message was sent unless it was.
+            The contact page lets you prepare an enquiry before sending it. It asks for your name,
+            organisation, email address, phone or WhatsApp number, a topic and your message.
+            Nothing is submitted to a server or stored by this website, and no message is sent
+            automatically.
+          </p>
+          <p>
+            To send your message, you choose a handoff: open your email app with a prepared message
+            addressed to {email}, open WhatsApp with a prepared message to {whatsapp}, or copy the
+            text to send wherever you prefer. Your message reaches us only when you send it in your
+            own email or messaging app. The website does not claim an enquiry was delivered. Once
+            handed off, the message is handled as described in section 03, and the privacy terms of
+            the app or service you use also apply.
           </p>
         </section>
 
         <section id="cookies" aria-labelledby="cookies-title">
           <h2 id="cookies-title">05 · Cookies and third parties</h2>
           <p>
-            The site currently sets no cookies and loads no third-party analytics, advertising or
-            social embeds. Fonts are self-hosted. If cookies or third-party tools are introduced
-            later, this section must list their purpose, provider and duration before they are
-            enabled.
+            This site sets no cookies and loads no third-party analytics, advertising, social or
+            embedded content. Fonts are self-hosted. Opening a WhatsApp or email link is
+            user-initiated and takes you to a separate service whose own privacy notice applies
+            once you leave this website.
+          </p>
+          <p>
+            If cookies or third-party tools are introduced later, this section will be updated to
+            state their purpose, provider and duration before they are enabled.
           </p>
         </section>
 
         <section id="retention-rights" aria-labelledby="retention-rights-title">
           <h2 id="retention-rights-title">06 · Retention, rights and contact</h2>
           <p>
-            Retention periods, security measures and the rights available to individuals under
-            applicable law depend on the confirmed jurisdiction, hosting and contact arrangements.
-            These terms, and the method for submitting a privacy request, are
-            <code>[to be confirmed]</code> with qualified legal review.
+            How long we keep enquiry information, the security measures applied to it, and the
+            rights available to you under applicable law, such as access, correction, deletion,
+            objection and withdrawal of consent, are <code>[to be confirmed]</code> with qualified
+            legal review. These depend on the confirmed jurisdiction, hosting arrangements and
+            retention schedule.
+          </p>
+          <p>
+            To ask about your information or make a privacy request, email {email} or write to us
+            at <code>[to be confirmed]</code>. We may ask for information to verify your identity
+            before responding. You may also have the right to lodge a complaint with the
+            supervisory authority for our jurisdiction: <code>[to be confirmed]</code>.
           </p>
         </section>
 
         <section id="changes" aria-labelledby="changes-title">
           <h2 id="changes-title">07 · Changes to this notice</h2>
           <p>
-            When this notice is finalised, the date of the last review and how changes will be
-            communicated should be recorded here.
+            We will update this notice when our practices, hosting arrangements or legal details
+            change. The date of the last review is <code>[to be confirmed]</code>. Material changes
+            will be reflected on this page with an updated review date.
           </p>
         </section>
 
